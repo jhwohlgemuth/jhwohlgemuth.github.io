@@ -1,0 +1,339 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Platform evidence - INDIGO documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-2459343d.css">
+        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../indigo-docs-e023c2c6.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-d5c4e435.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-a6866640.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">INDIGO documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="platform-evidence"><a class="header" href="#platform-evidence">Platform evidence</a></h1>
+<p>Indigo currently publishes one Linux image that installs a CUDA toolkit and builds a CUDA-capable <code>llama-server</code>.
+Disabling a runtime GPU reservation does not remove those image dependencies.
+The CI workflow builds a CPU validation image on an Ubuntu runner, checks Compose rendering on Windows, and includes a disposable startup smoke check. This checks startup without requiring a CUDA toolkit or GPU on the hosted runner; it does not validate the default CUDA image or serve a model.
+The Apple Silicon runs below verify the complete native MLX, container-router,
+and OpenCode path. A later image repair also restored full ARM64 container
+health, and a full stop/restart preserved both router and client configuration.</p>
+<div style="margin:0 auto;max-width:479px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="479" height="149" viewbox="0 0 666.72 208.8">
+<path d="M13.68,77.04L156.24,77.04A11.52 11.52 0 0 0 167.76 65.52L167.76,13.68A11.52 11.52 0 0 0 156.24 2.16L13.68,2.16A11.52 11.52 0 0 0 2.16 13.68L2.16,65.52A11.52 11.52 0 0 0 13.68 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="84.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Linux / Windows</text>
+<text x="84.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">client</text>
+<path d="M269.28,77.04L404.64,77.04A11.52 11.52 0 0 0 416.16 65.52L416.16,13.68A11.52 11.52 0 0 0 404.64 2.16L269.28,2.16A11.52 11.52 0 0 0 257.76 13.68L257.76,65.52A11.52 11.52 0 0 0 269.28 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="336.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO router</text>
+<text x="336.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10732</text>
+<path d="M524.88,77.04L653.04,77.04A11.52 11.52 0 0 0 664.56 65.52L664.56,13.68A11.52 11.52 0 0 0 653.04 2.16L524.88,2.16A11.52 11.52 0 0 0 513.36 13.68L513.36,65.52A11.52 11.52 0 0 0 524.88 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="588.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Container</text>
+<text x="588.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">llama.cpp</text>
+<polygon points="257.76,39.6 240.48,46.08 240.48,33.12" style="fill:rgb(91,75,196)" />
+<path d="M167.76,39.6L249.12,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="513.36,39.6 496.08,46.08 496.08,33.12" style="fill:rgb(91,75,196)" />
+<path d="M416.16,39.6L504.72,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M13.68,206.64L156.24,206.64A11.52 11.52 0 0 0 167.76 195.12L167.76,143.28A11.52 11.52 0 0 0 156.24 131.76L13.68,131.76A11.52 11.52 0 0 0 2.16 143.28L2.16,195.12A11.52 11.52 0 0 0 13.68 206.64Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="84.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">macOS</text>
+<text x="84.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">client</text>
+<path d="M269.28,206.64L404.64,206.64A11.52 11.52 0 0 0 416.16 195.12L416.16,143.28A11.52 11.52 0 0 0 404.64 131.76L269.28,131.76A11.52 11.52 0 0 0 257.76 143.28L257.76,195.12A11.52 11.52 0 0 0 269.28 206.64Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="336.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO router</text>
+<text x="336.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10732</text>
+<path d="M524.88,206.64L653.04,206.64A11.52 11.52 0 0 0 664.56 195.12L664.56,143.28A11.52 11.52 0 0 0 653.04 131.76L524.88,131.76A11.52 11.52 0 0 0 513.36 143.28L513.36,195.12A11.52 11.52 0 0 0 524.88 206.64Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="588.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Native MLX</text>
+<text x="588.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10733</text>
+<polygon points="257.76,169.2 240.48,175.68 240.48,162.72" style="fill:rgb(91,75,196)" />
+<path d="M167.76,169.2L249.12,169.2" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="513.36,169.2 496.08,175.68 496.08,162.72" style="fill:rgb(91,75,196)" />
+<path d="M416.16,169.2L504.72,169.2" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+</svg>
+</div>
+
+<h2 id="evidence-matrix"><a class="header" href="#evidence-matrix">Evidence matrix</a></h2>
+<p>The table below separates the launch path each platform is <em>configured</em> to use from the runtime evidence actually <em>recorded</em> for it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Host and architecture</th><th>Configured launch path</th><th>Runtime evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Linux x86_64 with NVIDIA</td><td><code>make run</code> or <code>docker compose up</code></td><td>Image build configured in CI; no recorded model-serving result</td></tr>
+<tr><td>Linux x86_64 without GPU</td><td><code>make run GPU=0</code> or <code>compose.cpu.yaml</code></td><td>GPU request removed; current image remains CUDA-based; no recorded model-serving result</td></tr>
+<tr><td>Windows x86_64 with WSL2 and NVIDIA</td><td>Compose or standalone GPU launch</td><td>Compose rendering checked in CI; no recorded runtime result</td></tr>
+<tr><td>Windows x86_64 with WSL2, CPU only</td><td><code>compose.cpu.yaml</code> or <code>make run GPU=0</code></td><td>Compose rendering checked in CI; no recorded runtime result</td></tr>
+<tr><td>macOS Intel, Docker Linux VM</td><td>CPU launch without <code>--gpus all</code></td><td>No recorded runtime result</td></tr>
+<tr><td>macOS Apple Silicon, Docker Linux VM</td><td><code>make up-mlx MLX_MODEL=...</code>, ARM64 CPU INDIGO image and native host MLX</td><td>Clean routed streaming, a structured tool-result round trip, default OpenCode selection, and full stop/restart preservation passed with the qualified Qwen3 checkpoint; the pinned code-server overlay and full container runtime smoke also passed on ARM64</td></tr>
+<tr><td>Linux with AMD GPU</td><td>CPU launch only</td><td>No accelerated backend packaged</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="cpu-only-launch"><a class="header" href="#cpu-only-launch">CPU-only launch</a></h2>
+<p>For a standalone image, <code>GPU=0</code> omits Docker’s <code>--gpus all</code> flag from both <code>make start</code> and <code>make run</code>; the default remains <code>GPU=1</code>.
+For Compose, combine <code>compose.yaml</code> with <code>compose.cpu.yaml</code> to remove its GPU reservation.
+Both paths only drop the runtime GPU request — the published image still bundles the CUDA toolkit.
+A verified CPU inference path therefore remains future work: it needs a separate CUDA-free build plus a small-model completion on a CPU-only Docker host.</p>
+<h2 id="apple-silicon-mlx"><a class="header" href="#apple-silicon-mlx">Apple Silicon (MLX)</a></h2>
+<p>The MLX path uses a separate ARM64 Notebook base image, a CUDA-free INDIGO build, and a native macOS <code>mlx-lm</code> process.
+<code>llama-swap</code> routes <code>mlx/default_model</code> through <code>host.docker.internal</code> while keeping the published INDIGO endpoint on host loopback.
+Router liveness does not prove model serving: the Mac acceptance run must include a streamed response and a tool call through port 10732.</p>
+<h3 id="acceptance-run-2026-10-27"><a class="header" href="#acceptance-run-2026-10-27">Acceptance run, 2026-10-27</a></h3>
+<ul>
+<li>Host: MacBook Pro Mac16,5, Apple M4 Max, 48 GB RAM, macOS 26.7.1; Docker Engine 29.9.1, Linux arm64.</li>
+<li>Image: <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code>, local image ID <code>sha256:4b5de771b1149aa5ac271958b04e8716c88745443fb5863200537f1e051dea34</code>, built from Notebook 1.0.5 multi-platform index <code>sha256:c3256bd1d46ffd71f6c7b95cc0da7cca1c2ddc417070f3a7622bd557838be7dd</code>.</li>
+<li>Native server: <code>mlx-lm==0.32.2</code>; checkpoint <code>mlx-community/gpt-oss-20b-MXFP4-Q8</code>, converted by its publisher with mlx-lm 0.27.0. SHA-256 of weight shards <code>model-00001</code>/<code>00002</code>/<code>00003</code>: <code>57f4846924652b1b23537c6c6d6b65f64fde811e47369d4e23c5c45b4d7584a7</code>, <code>4a862a873080e489db16125877e19553b958562ff4dd0246135bc061c3293652</code>, <code>16c32bb8dbd1fa8d556815706589d6d6480d29946196cd2fe2b721d4daf84132</code>.</li>
+<li><code>make mlx-model-check</code>, <code>docker compose -f compose.yaml -f compose.mlx.yaml config --quiet</code>, and <code>make image-smoke VERSION=0.1.4-mlx-arm64</code> passed. <code>make up-mlx</code> started native MLX and the container router. After rebuilding against the pinned base and recreating the container, <code>python3 scripts/mlx-acceptance.py</code> passed native <code>/health</code>, native <code>/v1/models</code>, and routed <code>/v1/models</code> (<code>mlx/default_model</code>).</li>
+<li>The routed streamed completion included raw <code>&lt;|channel|&gt;analysis</code> and <code>&lt;|message|&gt;</code> control tokens. A request for <code>get_temperature</code> produced a textual <code>to=functions.get_temperature</code> sequence in <code>message.content</code>, with no structured <code>tool_calls</code>. The tool-result round trip and OpenCode client selection therefore remain unverified. The local <code>mlx-lm</code> tokenizer parser inference has no parser match for this checkpoint’s template; whether a different supported checkpoint or host-server fix resolves both output defects requires a new acceptance run.</li>
+<li><code>make runtime-smoke IMAGE_REF=ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code> timed out: Verdaccio, Jupyter, Marimo, and the inference router passed, but code-server was unreachable. The inherited <code>/app/code-server/lib/node</code> in the pinned ARM64 image has ELF machine ID 62 (x86-64); its service log repeats <code>rosetta error: failed to open elf at /lib64/ld-linux-x86-64.so.2</code>. This is the failure repaired by the later pinned overlay recorded below.</li>
+</ul>
+<h3 id="mlx-protocol-diagnosis-2026-10-31"><a class="header" href="#mlx-protocol-diagnosis-2026-10-31">MLX protocol diagnosis, 2026-10-31</a></h3>
+<ul>
+<li>The installed and latest released server is still <code>mlx-lm==0.32.2</code>. The downloaded GPT-OSS checkpoint has a complete Harmony chat template but does not declare an <code>mlx-lm</code> <code>tool_parser_type</code>; the released server’s parser inference has no GPT-OSS/Harmony match. Its recorded runtime warning, <code>Received tools but model does not support tool calling</code>, is therefore a server/checkpoint protocol mismatch rather than a router defect.</li>
+<li>Upstream <a href="https://github.com/ml-explore/mlx-lm/issues/875">issue 875</a> remains open and records the same GPT-OSS channel leakage, missing or unreliable structured calls, and especially poor tool reliability for 20B variants. The upstream <a href="https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2">0.32.2 release</a> contains no GPT-OSS protocol adapter. Do not add output filtering or accept recovered textual calls as structured API compatibility.</li>
+<li>The qualified contract is <code>mlx-lm==0.32.2</code> with <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code> at Hugging Face revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>. Its tokenizer explicitly selects the supported <code>json_tools</code> parser. Keep the GPT-OSS hashes above as failing evidence; do not rewrite its tokenizer files or use it for the routed acceptance gate.</li>
+</ul>
+<h3 id="compatible-protocol-run-2026-10-31"><a class="header" href="#compatible-protocol-run-2026-10-31">Compatible protocol run, 2026-10-31</a></h3>
+<ul>
+<li>Host and image: the same MacBook Pro M4 Max and <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code> described above. Native MLX ran in a test-owned launch agent on port 10735; an isolated <code>indigo-plt04</code> Compose project routed <code>mlx/default_model</code> through port 10732.</li>
+<li>Checkpoint: <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code>, revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>; <code>model.safetensors</code> SHA-256 <code>2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f</code>; tokenizer config SHA-256 <code>4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9</code>.</li>
+<li><code>python3 scripts/mlx-model-check.py</code> reported one complete 2,263,022,417-byte weight shard. Running <code>scripts/mlx-acceptance.py</code> directly against the native server and again through <code>llama-swap</code> produced a clean streamed <code>INDIGO_READY</code>, a structured <code>get_temperature({"city":"Boston"})</code> call with an ID, and a final response using the supplied <code>17</code> degree result. No channel markers or textual pseudo-calls appeared.</li>
+<li>This closed the MLX server/checkpoint output-contract defect. The later ARM64 code-server repair and complete client/restart run below supplied the remaining acceptance evidence.</li>
+</ul>
+<h3 id="arm64-code-server-repair-2026-11-01"><a class="header" href="#arm64-code-server-repair-2026-11-01">ARM64 code-server repair, 2026-11-01</a></h3>
+<ul>
+<li>Host: Docker host <code>Dante</code>, Ubuntu 24.04.5 LTS, Linux ARM64, Docker Engine 29.1.3.</li>
+<li>Image: local <code>indigo:code-server-arm64</code>, ID <code>sha256:b4fc9d782b9d2e0d5b3223a4533a044c56c64e32e626d8ab0f73ef9b3b9260cc</code>, 10,819,992,942 bytes. The build reused the inference and dependency layers and completed in 10 seconds.</li>
+<li>Repair input: official code-server 4.143.1 multi-platform image index <code>sha256:377b66bec5645510ed52549bb00e648c273edc604d230a3f90fd2b2433afcb97</code>. INDIGO copies the complete matching bundle over the inherited <code>/app/code-server</code> tree so Node and native modules move together.</li>
+<li><code>/app/code-server/lib/node</code>, Argon2, node-pty, spdlog, Parcel watcher, and SQLite native modules all reported ELF machine <code>AArch64</code>; <code>code-server --version</code> reported 4.143.1 / Code 1.143.1.</li>
+<li><code>scripts/runtime-smoke.sh indigo:code-server-arm64</code> passed code-server, Verdaccio, Jupyter, Marimo, inference-router, Filesystem MCP, Rust Analyzer MCP, both MCP protocol probes, and graceful shutdown. The disposable container was removed.</li>
+</ul>
+<h3 id="complete-client-and-restart-run-2026-11-01"><a class="header" href="#complete-client-and-restart-run-2026-11-01">Complete client and restart run, 2026-11-01</a></h3>
+<ul>
+<li>Host: MacBook Pro Mac16,5, Apple M4 Max with 16 cores and 48 GB RAM, macOS 26.7.1. Docker Desktop used a Linux ARM64 engine. The final locally built image was <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code>, image ID <code>sha256:c5f0ac6229bd916dfdeaa4c4c49253e7a2129196cac871caf424401b8a97bf15</code>, built from the current repository and the pinned Notebook and code-server inputs above.</li>
+<li>Native server and model: <code>mlx-lm==0.32.2</code>; <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code> revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>; <code>model.safetensors</code> SHA-256 <code>2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f</code>. The local <code>config.json</code> and <code>tokenizer.json</code> hashes were <code>574349e5a343236546fda55e4744a76e181f534182d7dc60ff1bad7e7a502849</code> and <code>aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4</code>.</li>
+<li>Isolation: the run used Compose project <code>indigo-plt03</code>, native port 10733, project-owned named volumes, and router state under <code>.indigo/plt03/llama-swap</code>. Starting with <code>make up-mlx</code> made native <code>/health</code> ready and exposed the router on 10732. <code>python3 scripts/mlx-acceptance.py</code> passed routed model discovery, streamed <code>INDIGO_READY</code>, the structured <code>get_temperature({"city":"Boston"})</code> call, and the final response using the supplied <code>17</code> degree result.</li>
+<li>OpenCode 2.1.3 loaded the persisted default <code>indigo/mlx/default_model</code>. Running <code>opencode run --format json</code> without <code>--model</code> returned <code>OPENCODE_MLX_READY</code>, proving client selection through the configured default rather than a command-line override.</li>
+<li>Before shutdown, SHA-256 was <code>649748bb29bc0566e33d360fef1edb2268be137dac8d9f7ad3bb62d96f2965d6</code> for <code>/home/nonroot/.config/opencode/opencode.json</code> and <code>0d6269cc535bedfeb3afff7cd7047ed73c18cf73702cf7a7bc5fac15274ea260</code> for <code>/home/nonroot/.config/llama-swap/config.yaml</code>. <code>make down-mlx</code> removed the container/network and stopped <code>org.indigo.mlx.indigo-plt03</code>; <code>make up-mlx</code> rebuilt and recreated the stack. Both hashes were identical after restart.</li>
+<li>After restart, <code>python3 scripts/mlx-acceptance.py</code> passed the complete routed protocol suite again, and default-model <code>opencode run --format json</code> returned <code>OPENCODE_MLX_RESTART_READY</code>. This closes the Apple Silicon MLX acceptance gate. It establishes the baseline required for optional Uzu evaluation; it does not itself validate Uzu.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../docs/performance.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../ARCHITECTURE.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../docs/performance.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../ARCHITECTURE.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-c2a407aa.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

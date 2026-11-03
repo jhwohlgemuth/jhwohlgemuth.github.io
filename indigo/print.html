@@ -1,0 +1,1473 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>INDIGO documentation</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="indigo-docs-e023c2c6.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-d5c4e435.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-a6866640.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">INDIGO documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="isolated-native-development-instance-for-generative-operations-indigo"><a class="header" href="#isolated-native-development-instance-for-generative-operations-indigo">Isolated Native Development Instance for Generative Operations (INDIGO)</a></h1>
+<blockquote>
+<p>A local workshop for agentic software development — local-first, agent native</p>
+</blockquote>
+<p>INDIGO combines a local OpenAI-compatible model router, OpenCode, notebook
+services, and optional workspace/context services in one persistent development
+environment. Linux inference uses <code>llama-swap</code> with <code>llama.cpp</code>; Apple Silicon
+can opt into a native MLX peer.</p>
+<h2 id="start-here"><a class="header" href="#start-here">Start here</a></h2>
+<p>New users should follow the <a href="#getting-started-first-verified-response">verified first-response guide</a>.
+It covers model acquisition, configuration, service readiness, one real chat
+completion, and the first OpenCode request.</p>
+<ul>
+<li><a href="#getting-started-first-verified-response">Getting started</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#platform-evidence">Platform evidence</a></li>
+<li><a href="#indigo-architecture--isolated-native-development-instance-for-generative-operations">Architecture and trust boundaries</a></li>
+</ul>
+<p>INDIGO does not download a GGUF model automatically. <a href="https://acorn.ornl.gov/cli-reference/model-workflows.html">ACORN</a>
+owns model discovery and acquisition; INDIGO mounts the selected files and
+serves the configured path.</p>
+<h2 id="what-ready-means"><a class="header" href="#what-ready-means">What “ready” means</a></h2>
+<p>These checks prove different things. Do not stop at the first green result.</p>
+<div style="margin:0 auto;max-width:710px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="710" height="63" viewbox="0 0 888.48 79.2">
+<circle cx="12.24" cy="39.6" r="10.08" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+<polygon points="82.8,39.6 65.52,46.08 65.52,33.12" style="fill:rgb(91,75,196)" />
+<path d="M22.32,39.6L74.16,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M94.32,77.04L215.28,77.04A11.52 11.52 0 0 0 226.8 65.52L226.8,13.68A11.52 11.52 0 0 0 215.28 2.16L94.32,2.16A11.52 11.52 0 0 0 82.8 13.68L82.8,65.52A11.52 11.52 0 0 0 94.32 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="154.8" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Container</text>
+<text x="154.8" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">started</text>
+<polygon points="287.28,39.6 270,46.08 270,33.12" style="fill:rgb(91,75,196)" />
+<path d="M226.8,39.6L278.64,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M298.8,77.04L405.36,77.04A11.52 11.52 0 0 0 416.88 65.52L416.88,13.68A11.52 11.52 0 0 0 405.36 2.16L298.8,2.16A11.52 11.52 0 0 0 287.28 13.68L287.28,65.52A11.52 11.52 0 0 0 298.8 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="352.08" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Router</text>
+<text x="352.08" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">live</text>
+<polygon points="477.36,39.6 460.08,46.08 460.08,33.12" style="fill:rgb(91,75,196)" />
+<path d="M416.88,39.6L468.72,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M488.88,77.04L595.44,77.04A11.52 11.52 0 0 0 606.96 65.52L606.96,13.68A11.52 11.52 0 0 0 595.44 2.16L488.88,2.16A11.52 11.52 0 0 0 477.36 13.68L477.36,65.52A11.52 11.52 0 0 0 488.88 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="542.16" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Model</text>
+<text x="542.16" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">usable</text>
+<polygon points="667.44,39.6 650.16,46.08 650.16,33.12" style="fill:rgb(91,75,196)" />
+<path d="M606.96,39.6L658.8,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M678.96,77.04L785.52,77.04A11.52 11.52 0 0 0 797.04 65.52L797.04,13.68A11.52 11.52 0 0 0 785.52 2.16L678.96,2.16A11.52 11.52 0 0 0 667.44 13.68L667.44,65.52A11.52 11.52 0 0 0 678.96 77.04Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="732.24" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Client</text>
+<text x="732.24" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">verified</text>
+<polygon points="857.52,39.6 840.24,46.08 840.24,33.12" style="fill:rgb(91,75,196)" />
+<path d="M797.04,39.6L848.88,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<circle cx="871.92" cy="39.6" r="14.4" style="fill:rgb(255,255,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<circle cx="871.92" cy="39.6" r="7.2" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+</svg>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Gate</th><th>Check</th><th>What it proves</th></tr>
+</thead>
+<tbody>
+<tr><td>Container started</td><td><code>make ps</code></td><td>The container and supervised services started</td></tr>
+<tr><td>Router live</td><td><code>curl http://127.0.0.1:10732/v1/models</code></td><td>The router is reachable and advertises configured model aliases</td></tr>
+<tr><td>Model usable</td><td>Send a request to <code>/v1/chat/completions</code></td><td>The selected weights load and generate a response</td></tr>
+</tbody>
+</table>
+</div>
+<p>The first model request may take longer because <code>llama-swap</code> loads the model on
+demand. A healthy container or populated <code>/v1/models</code> response is not
+model-serving evidence by itself.</p>
+<h2 id="services"><a class="header" href="#services">Services</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Service</th><th>Purpose</th><th>Default host access<sup class="footnote-reference" id="fr-ports-1"><a href="#footnote-ports">1</a></sup></th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/mostlygeek/llama-swap">llama-swap</a></td><td>Local OpenAI-compatible models</td><td><code>http://127.0.0.1:10732/v1</code></td></tr>
+<tr><td>code-server</td><td>Browser IDE</td><td><code>https://127.0.0.1:1337</code></td></tr>
+<tr><td><a href="https://github.com/volcengine/OpenViking">OpenViking</a></td><td>Context database, Studio, and MCP</td><td>Container-local by default</td></tr>
+<tr><td><a href="https://github.com/pinokiocomputer/pinokio">Pinokio</a></td><td>Application manager</td><td><code>http://127.0.0.1:42000</code></td></tr>
+<tr><td>Pinokio proxy</td><td>Stable ingress for dynamic web apps</td><td><code>http://127.0.0.1:42080</code></td></tr>
+<tr><td>Filesystem MCP</td><td>Workspace-scoped file operations</td><td><code>http://127.0.0.1:11002/mcp</code></td></tr>
+<tr><td>Rust Analyzer MCP</td><td>Rust diagnostics and navigation</td><td><code>http://127.0.0.1:11003/mcp</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="deployment-choices"><a class="header" href="#deployment-choices">Deployment choices</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mode</th><th>Command</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Full Compose</td><td><code>make up</code></td><td>Starts the full stack with host-visible workspace, model, and router paths</td></tr>
+<tr><td>CPU launch</td><td><code>make up-cpu</code></td><td>Removes the GPU reservation; the current image still contains CUDA dependencies</td></tr>
+<tr><td>Docker-managed storage</td><td><code>make up-isolated</code></td><td>Replaces the workspace, model, and router bind mounts with named volumes</td></tr>
+<tr><td>Minimal</td><td><code>docker compose -f compose.yaml -f compose.minimal.yaml up -d</code></td><td>Disables Pinokio, OpenViking, Filesystem MCP, and Rust Analyzer MCP</td></tr>
+<tr><td>Apple Silicon MLX</td><td><code>make up-mlx</code></td><td>Runs <code>mlx-lm</code> on macOS and the ARM64 INDIGO router in Docker Desktop</td></tr>
+</tbody>
+</table>
+</div>
+<p>The published image can also run without this repository:</p>
+<pre><code class="language-shell">docker run -dit --name indigo --hostname indigo --gpus all \
+  --restart unless-stopped --shm-size 2gb \
+  -p 127.0.0.1:10732:10732 \
+  -p 127.0.0.1:1337:1337 \
+  --volume indigo-models:/home/nonroot/.models \
+  --volume indigo-opencode-config:/home/nonroot/.config/opencode \
+  --volume indigo-opencode-data:/home/nonroot/.local/share/opencode \
+  ghcr.io/jhwohlgemuth/indigo:0.1.4
+</code></pre>
+<p>This lean direct-image mode leaves Pinokio, OpenViking, Filesystem MCP, and Rust
+Analyzer MCP off. On a CPU-only host, omit <code>--gpus all</code>; this changes only the
+runtime GPU request.</p>
+<h2 id="configuration-and-persistent-state"><a class="header" href="#configuration-and-persistent-state">Configuration and persistent state</a></h2>
+<p><code>.env</code> is the source of truth for the image version, instance identity, host
+ports, and publish address. Validate it after editing:</p>
+<pre><code class="language-shell">make check-env
+</code></pre>
+<p>Compose bind-mounts these host-visible paths by default:</p>
+<ul>
+<li><code>.indigo/workspace</code> — code shared with INDIGO and its MCP servers</li>
+<li><code>.indigo/models</code> — local model files</li>
+<li><code>.indigo/llama-swap</code> — generated or user-maintained router configuration</li>
+</ul>
+<p>OpenCode, Codex, OpenViking, Pinokio, and Cargo state use named volumes.
+First-run router and agent configuration is seeded only when its destination is
+absent. Existing user configuration is not replaced on restart.</p>
+<p>The fully persistent standalone <code>make run</code> path mounts nine instance-named
+volumes for the workspace, models, router configuration, OpenCode configuration
+and data, Codex, OpenViking, Pinokio, and Cargo. Router configuration uses
+<code>&lt;container&gt;-llama-swap-config</code> at <code>/home/nonroot/.config/llama-swap</code>, so it
+survives removing and recreating the container with the same instance name.
+See <a href="docs/backup-restore.html">Backup and restore standalone state</a> for the
+credential-safe snapshot, verification, restore, and rollback procedure.</p>
+<h3 id="optional-mcp-defaults"><a class="header" href="#optional-mcp-defaults">Optional MCP defaults</a></h3>
+<p>Full Compose enables Filesystem MCP, Rust Analyzer MCP, and OpenViking in the
+first-run OpenCode configuration. Minimal and lean direct-image modes disable
+their entries because those services are off. The generated OpenCode file is
+user-owned after first start, so switching modes does not rewrite its MCP flags;
+update the persisted file manually or start with a fresh test-owned volume.</p>
+<p>OpenViking remains container-local in its default unauthenticated development
+mode. Publishing its host port does not make it reachable; external access
+requires a separate authenticated configuration.</p>
+<h2 id="multiple-instances"><a class="header" href="#multiple-instances">Multiple instances</a></h2>
+<p>Create an instance-specific environment with offset ports and separate state:</p>
+<pre><code class="language-shell">scripts/new.sh foo
+make up ENV_FILE=.env.foo
+</code></pre>
+<p>The generator rejects malformed input, duplicate generated ports, and
+out-of-range ports. If <code>lsof</code> is available, an already-listening host port
+produces a warning but does not prevent the file from being written. Review the
+warning or choose another offset before startup; Docker reports any remaining
+bind collision when the instance starts.</p>
+<pre><code class="language-shell">scripts/new.sh three 2000
+make down ENV_FILE=.env.three
+</code></pre>
+<h2 id="routine-commands"><a class="header" href="#routine-commands">Routine commands</a></h2>
+<pre><code class="language-shell">make ps
+make logs
+make restart
+make down
+</code></pre>
+<p>Use <code>make run</code> for the published-image path driven by <code>.env</code>, or <code>make start</code>
+for an image-only container with no published ports or mounted state. Add
+<code>GPU=0</code> to either standalone target to omit the runtime GPU request.</p>
+<h2 id="host-opencode-configuration"><a class="header" href="#host-opencode-configuration">Host OpenCode configuration</a></h2>
+<p>INDIGO-local OpenCode is configured inside the container. Host setup remains
+external: ACORN can synchronize downloaded models into a host OpenCode client,
+while <code>config/agents/opencode.host.json</code> and
+<code>config/agents/codex.host.toml</code> provide canonical INDIGO MCP templates for
+shell-setup tooling. ACORN preserves unrelated client settings and does not
+currently synchronize Codex.</p>
+<h2 id="security"><a class="header" href="#security">Security</a></h2>
+<p>Published ports bind to <code>127.0.0.1</code> by default. Setting
+<code>INDIGO_PUBLISH_HOST=0.0.0.0</code> exposes services whose container listener accepts
+remote traffic. Most MCP services do not provide inbound authentication, and
+Filesystem MCP can modify the shared workspace. Use remote publishing only on a
+trusted network or behind an authenticated, TLS-terminating gateway.</p>
+<h2 id="development"><a class="header" href="#development">Development</a></h2>
+<p>Before submitting changes:</p>
+<pre><code class="language-shell">make prepare
+</code></pre>
+<p><code>make check</code> validates shell contracts and environment files. <code>make lint</code>
+validates Dockerfiles, YAML, and supported Compose combinations.</p>
+<p>Build and preview the documentation book locally with mdBook 0.5.2 and
+mdbook-pikchr 0.2.0:</p>
+<pre><code class="language-shell">cargo install --locked mdbook@0.5.2 mdbook-pikchr@0.2.0
+</code></pre>
+<pre><code class="language-shell">make book
+make book-write
+</code></pre>
+<p>GitLab CI validates the book in merge requests and publishes the default
+branch through GitLab Pages. After the first successful deployment, find the
+site URL under <strong>Deploy &gt; Pages</strong> in the GitLab project.</p>
+<hr>
+<ol class="footnote-definition">
+<li id="footnote-ports">
+<p>Every published host port and the publish address can be changed in
+<code>.env</code>. OpenViking also binds to loopback inside the container and therefore
+remains container-local in the default configuration. <a href="#fr-ports-1">↩</a></p>
+</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="interface-tour"><a class="header" href="#interface-tour">Interface tour</a></h1>
+<p>INDIGO brings several upstream tools into one development environment. These
+screenshots come from each project’s official documentation or source
+repository; they illustrate the interface, but may differ from INDIGO’s pinned
+version, selected theme, enabled services, or local configuration. They are not
+runtime-validation evidence for the INDIGO image.</p>
+<h2 id="opencode"><a class="header" href="#opencode">OpenCode</a></h2>
+<p>OpenCode is INDIGO’s primary agent client. The full-screen terminal interface
+shows the conversation, tool activity, selected model, and current agent mode.
+INDIGO seeds its local endpoint and default model only when OpenCode has no
+existing user configuration.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/opencode.png" alt="OpenCode terminal interface showing an agent working through a repository task">
+  <figcaption>Upstream screenshot from the <a href="https://opencode.ai/docs">OpenCode documentation</a>.</figcaption>
+</figure>
+<h2 id="code-server"><a class="header" href="#code-server">code-server</a></h2>
+<p>code-server provides the browser IDE at <code>https://127.0.0.1:1337</code> by default.
+It exposes a VS Code workbench backed by the persistent INDIGO development
+environment.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/code-server.png" alt="code-server displaying the VS Code for the Web welcome screen in a browser">
+  <figcaption>Upstream screenshot from the <a href="https://github.com/coder/code-server/blob/main/docs/assets/screenshot-1.png">code-server repository</a>.</figcaption>
+</figure>
+<h2 id="jupyterlab"><a class="header" href="#jupyterlab">JupyterLab</a></h2>
+<p>JupyterLab is available on port <code>13337</code> by default. Its workspace combines
+notebooks, terminals, text files, rich output, and a file browser in one
+multi-panel interface.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/jupyterlab.png" alt="JupyterLab workspace with a file browser, notebook, Markdown document, and image viewer">
+  <figcaption>Upstream screenshot from the <a href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">JupyterLab interface documentation</a>.</figcaption>
+</figure>
+<h2 id="marimo"><a class="header" href="#marimo">Marimo</a></h2>
+<p>Marimo is available on port <code>13338</code> by default. It provides reactive Python and
+SQL notebooks whose dependent cells update together and whose source remains
+plain Python.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/marimo.png" alt="Marimo notebook showing a parameterized SQL cell and interactive result table">
+  <figcaption>Upstream screenshot from the <a href="https://docs.marimo.io/">Marimo documentation</a>.</figcaption>
+</figure>
+<h2 id="pinokio"><a class="header" href="#pinokio">Pinokio</a></h2>
+<p>When enabled, Pinokio’s management interface is published on port <code>42000</code>.
+It presents installation and launch workflows for scripts and displays the
+upstream repository before a third-party script runs.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/pinokio.png" alt="Pinokio installation screen identifying a third-party application and its source repository">
+  <figcaption>Upstream screenshot from the <a href="https://github.com/pinokiocomputer/pinokio">Pinokio repository</a>.</figcaption>
+</figure>
+<h2 id="openviking-studio"><a class="header" href="#openviking-studio">OpenViking Studio</a></h2>
+<p>OpenViking Studio provides context-resource browsing, retrieval, sessions, and
+operational views. INDIGO keeps OpenViking container-local by default; its
+Studio is therefore not a host-access promise unless an authenticated,
+network-facing configuration is added deliberately.</p>
+<figure class="interface-screenshot">
+  <img src="_assets/interfaces/openviking.jpg" alt="OpenViking Studio dashboard showing context volume, token use, retrieval counts, and activity navigation">
+  <figcaption>Upstream screenshot from the <a href="https://github.com/volcengine/OpenViking/blob/main/docs/images/quickstart/studio/home-en.jpg">OpenViking repository</a>.</figcaption>
+</figure>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="getting-started-first-verified-response"><a class="header" href="#getting-started-first-verified-response">Getting started: first verified response</a></h1>
+<p>This guide takes a new checkout from no model to one verified response. It uses
+the full Compose deployment because its model and router paths are visible under
+<code>.indigo/</code> on the host.</p>
+<div style="margin:0 auto;max-width:714px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="714" height="56" viewbox="0 0 993.6 79.2">
+<circle cx="12.24" cy="39.6" r="10.08" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+<polygon points="65.52,39.6 48.24,46.08 48.24,33.12" style="fill:rgb(91,75,196)" />
+<path d="M22.32,39.6L56.88,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M77.04,77.04L172.08,77.04A11.52 11.52 0 0 0 183.6 65.52L183.6,13.68A11.52 11.52 0 0 0 172.08 2.16L77.04,2.16A11.52 11.52 0 0 0 65.52 13.68L65.52,65.52A11.52 11.52 0 0 0 77.04 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="124.56" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Acquire</text>
+<text x="124.56" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">GGUF</text>
+<polygon points="226.8,39.6 209.52,46.08 209.52,33.12" style="fill:rgb(91,75,196)" />
+<path d="M183.6,39.6L218.16,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M238.32,77.04L347.76,77.04A11.52 11.52 0 0 0 359.28 65.52L359.28,13.68A11.52 11.52 0 0 0 347.76 2.16L238.32,2.16A11.52 11.52 0 0 0 226.8 13.68L226.8,65.52A11.52 11.52 0 0 0 238.32 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="293.04" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Configure</text>
+<text x="293.04" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">.env</text>
+<polygon points="402.48,39.6 385.2,46.08 385.2,33.12" style="fill:rgb(91,75,196)" />
+<path d="M359.28,39.6L393.84,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M414,77.04L523.44,77.04A11.52 11.52 0 0 0 534.96 65.52L534.96,13.68A11.52 11.52 0 0 0 523.44 2.16L414,2.16A11.52 11.52 0 0 0 402.48 13.68L402.48,65.52A11.52 11.52 0 0 0 414 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="468.72" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Start</text>
+<text x="468.72" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO</text>
+<polygon points="578.16,39.6 560.88,46.08 560.88,33.12" style="fill:rgb(91,75,196)" />
+<path d="M534.96,39.6L569.52,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M589.68,77.04L732.24,77.04A11.52 11.52 0 0 0 743.76 65.52L743.76,13.68A11.52 11.52 0 0 0 732.24 2.16L589.68,2.16A11.52 11.52 0 0 0 578.16 13.68L578.16,65.52A11.52 11.52 0 0 0 589.68 77.04Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="660.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Check three</text>
+<text x="660.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">readiness gates</text>
+<polygon points="786.96,39.6 769.68,46.08 769.68,33.12" style="fill:rgb(91,75,196)" />
+<path d="M743.76,39.6L778.32,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M798.48,77.04L907.92,77.04A11.52 11.52 0 0 0 919.44 65.52L919.44,13.68A11.52 11.52 0 0 0 907.92 2.16L798.48,2.16A11.52 11.52 0 0 0 786.96 13.68L786.96,65.52A11.52 11.52 0 0 0 798.48 77.04Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="853.2" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Verify</text>
+<text x="853.2" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">OpenCode</text>
+<polygon points="962.64,39.6 945.36,46.08 945.36,33.12" style="fill:rgb(91,75,196)" />
+<path d="M919.44,39.6L954,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<circle cx="977.04" cy="39.6" r="14.4" style="fill:rgb(255,255,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<circle cx="977.04" cy="39.6" r="7.2" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+</svg>
+</div>
+
+<h2 id="1-prerequisites"><a class="header" href="#1-prerequisites">1. Prerequisites</a></h2>
+<p>Install:</p>
+<ul>
+<li>Docker with Compose v2;</li>
+<li>the NVIDIA container toolkit for the default GPU path, or plan to use
+<code>make up-cpu</code> without GPU acceleration;</li>
+<li><a href="https://acorn.ornl.gov/getting-started.html">ACORN</a> for GGUF model discovery
+and download.</li>
+</ul>
+<p>Clone the repository and enter it:</p>
+<pre><code class="language-shell">git clone https://github.com/jhwohlgemuth/indigo.git
+cd indigo
+</code></pre>
+<p>The current CPU override removes Docker’s GPU reservation but does not remove
+CUDA from the image. See <a href="#platform-evidence">platform support</a> before choosing
+a production host.</p>
+<h2 id="2-acquire-one-gguf-model"><a class="header" href="#2-acquire-one-gguf-model">2. Acquire one GGUF model</a></h2>
+<p>INDIGO deliberately does not download a GGUF model during startup. ACORN owns
+model acquisition; INDIGO serves the file you select.</p>
+<p>For a small onboarding fixture, download a Qwen GGUF into the directory mounted
+by Compose:</p>
+<pre><code class="language-shell">acorn download model Qwen/Qwen2.5-0.5B-Instruct-GGUF \
+  --quantization Q4_K_M \
+  --local-dir "$PWD/.indigo/models"
+find .indigo/models -type f -name '*.gguf'
+</code></pre>
+<p>ACORN prints the selected file and its destination. Record the path relative to
+<code>.indigo/models</code>; the exact filename can vary with the selected repository and
+quantization. A manually acquired compatible GGUF file can be used instead.</p>
+<p>Importing model metadata with <code>acorn import model</code> does not download weights.
+Use <code>acorn download model</code> when the GGUF file is not already present.</p>
+<h2 id="3-point-indigo-at-the-file"><a class="header" href="#3-point-indigo-at-the-file">3. Point INDIGO at the file</a></h2>
+<p>Choose a simple router alias and set the model path inside the container. Edit
+the optional overrides at the bottom of <code>.env</code>:</p>
+<pre><code class="language-dotenv">INDIGO_DEFAULT_MODEL=qwen2.5-0.5b-instruct
+INDIGO_DEFAULT_MODEL_PATH=/home/nonroot/.models/&lt;relative-path-from-step-2&gt;.gguf
+</code></pre>
+<p>For example, if <code>find</code> reports
+<code>.indigo/models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf</code>, use:</p>
+<pre><code class="language-dotenv">INDIGO_DEFAULT_MODEL_PATH=/home/nonroot/.models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+</code></pre>
+<p>The alias accepts letters, numbers, dots, underscores, and hyphens. The path
+must be below <code>/home/nonroot/.models</code>, which maps to <code>.indigo/models</code> in the
+default Compose deployment.</p>
+<p>Validate the environment and rendered Compose configuration before startup:</p>
+<pre><code class="language-shell">make check-env
+docker compose config --quiet
+</code></pre>
+<h2 id="4-start-indigo"><a class="header" href="#4-start-indigo">4. Start INDIGO</a></h2>
+<p>With NVIDIA container support:</p>
+<pre><code class="language-shell">make up
+</code></pre>
+<p>Without NVIDIA container support:</p>
+<pre><code class="language-shell">make up-cpu
+</code></pre>
+<p>Follow initialization when needed:</p>
+<pre><code class="language-shell">make logs
+</code></pre>
+<p>Use <code>Ctrl-C</code> to stop following logs; it does not stop the stack.</p>
+<h2 id="5-check-the-three-readiness-gates"><a class="header" href="#5-check-the-three-readiness-gates">5. Check the three readiness gates</a></h2>
+<h3 id="container-started"><a class="header" href="#container-started">Container started</a></h3>
+<pre><code class="language-shell">make ps
+</code></pre>
+<p>Running or healthy status proves that the container and required supervised
+services started. It does not load the selected model.</p>
+<h3 id="router-live"><a class="header" href="#router-live">Router live</a></h3>
+<pre><code class="language-shell">curl --fail --silent --show-error \
+  http://127.0.0.1:10732/v1/models
+</code></pre>
+<p>Confirm that the response includes <code>qwen2.5-0.5b-instruct</code>. This proves that the
+router is reachable and advertises the alias; it still does not prove that the
+weights load.</p>
+<h3 id="model-usable"><a class="header" href="#model-usable">Model usable</a></h3>
+<p>Trigger the lazy model load and request a real response:</p>
+<pre><code class="language-shell">curl --fail --silent --show-error --max-time 600 \
+  http://127.0.0.1:10732/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen2.5-0.5b-instruct",
+    "messages": [{"role": "user", "content": "Reply with exactly INDIGO_READY"}],
+    "stream": false,
+    "temperature": 0
+  }'
+</code></pre>
+<p>The JSON response must contain an assistant message. The first request can take
+longer while <code>llama.cpp</code> loads the model; subsequent requests should avoid that
+startup cost until the configured idle timeout unloads it.</p>
+<h2 id="6-verify-opencode"><a class="header" href="#6-verify-opencode">6. Verify OpenCode</a></h2>
+<p>Full Compose enables its optional services and seeds OpenCode with the selected
+router alias on first start. Exercise that default without a model override:</p>
+<pre><code class="language-shell">docker compose exec -T indigo \
+  opencode run --format json "Reply with exactly OPENCODE_INDIGO_READY"
+</code></pre>
+<p>Look for <code>OPENCODE_INDIGO_READY</code> in a text event. OpenCode configuration is
+persistent and user-owned after seeding; restart does not replace it.</p>
+<p>The first-run MCP entries follow the services selected at that time:</p>
+<ul>
+<li>full Compose enables Filesystem MCP, Rust Analyzer MCP, and OpenViking;</li>
+<li><code>compose.minimal.yaml</code> and the lean direct-image command disable them;</li>
+<li>changing modes later does not rewrite an existing OpenCode file.</li>
+</ul>
+<p>OpenViking can remain in a waiting state until it has a valid <code>ov.conf</code>. That
+state does not block the model response above.</p>
+<h2 id="7-stop-the-stack"><a class="header" href="#7-stop-the-stack">7. Stop the stack</a></h2>
+<pre><code class="language-shell">make down
+</code></pre>
+<p>This removes the Compose container and network but preserves named volumes and
+the host-visible <code>.indigo/</code> directories. See <a href="#troubleshooting">troubleshooting</a>
+before deleting state or changing an existing first-run configuration.</p>
+<h2 id="other-supported-entry-points"><a class="header" href="#other-supported-entry-points">Other supported entry points</a></h2>
+<h3 id="minimal-compose"><a class="header" href="#minimal-compose">Minimal Compose</a></h3>
+<p>Use the same model steps, then start only inference and Notebook base services:</p>
+<pre><code class="language-shell">docker compose -f compose.yaml -f compose.minimal.yaml up --detach
+</code></pre>
+<p>The minimal preset uses one inference slot, an 8,192-token context, a 512-token
+logical batch, and a 256-token physical batch. Its first-run OpenCode MCP
+entries are disabled.</p>
+<h3 id="apple-silicon-with-mlx"><a class="header" href="#apple-silicon-with-mlx">Apple Silicon with MLX</a></h3>
+<p>MLX requires Apple Silicon, macOS 14 or newer, Docker Desktop, and native Python
+3.11 or newer. A GGUF file is not an MLX model. Use the qualified tool-capable
+checkpoint for the recorded acceptance path:</p>
+<pre><code class="language-shell">export MLX_MODEL_REPO=mlx-community/Qwen3-4B-Instruct-2507-4bit
+export MLX_MODEL_DIR="$PWD/.indigo/models/Qwen3-4B-Instruct-2507-4bit"
+export MLX_MODEL="$MLX_MODEL_DIR"
+make mlx-model
+make up-mlx
+python3 scripts/mlx-acceptance.py
+</code></pre>
+<p>The native server listens on port 10733 and the routed INDIGO API remains on
+10732. Stop both layers with <code>make down-mlx</code>. The native server binds to all Mac
+interfaces so Docker Desktop can reach it; use a trusted network or host
+firewall.</p>
+<h3 id="multiple-instances-1"><a class="header" href="#multiple-instances-1">Multiple instances</a></h3>
+<pre><code class="language-shell">scripts/new.sh two
+make up ENV_FILE=.env.two
+</code></pre>
+<p>The generated file has separate ports and state. Busy host ports produce
+warnings when <code>lsof</code> is available; generation continues so you can review the
+file or choose a different offset before startup.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="operations"><a class="header" href="#operations">Operations</a></h1>
+<p>Use these references to configure, diagnose, and assess an INDIGO deployment:</p>
+<ul>
+<li><a href="#environment-file-contract">Environment contract</a> defines the accepted <code>.env</code> grammar
+and validation commands.</li>
+<li><a href="#troubleshooting">Troubleshooting</a> follows the container-to-client
+diagnostic path.</li>
+<li><a href="#performance-measurements">Performance measurements</a> documents reproducible build and
+runtime measurements.</li>
+<li><a href="#platform-evidence">Platform evidence</a> separates configured support from
+recorded runtime evidence.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="environment-file-contract"><a class="header" href="#environment-file-contract">Environment file contract</a></h1>
+<p>INDIGO uses <code>.env</code> as the shared input for Make, Docker Compose, and
+<code>scripts/new.sh</code>. Validate the base file or an instance file before use:</p>
+<pre><code class="language-shell">make check-env
+make check-env ENV_FILE=.env.two
+</code></pre>
+<p>The validator reads the file as data. It never sources or evaluates it.</p>
+<div style="margin:0 auto;max-width:507px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="507" height="220" viewbox="0 0 634.32 275.04">
+<path d="M13.68,174.96L149.04,174.96A11.52 11.52 0 0 0 160.56 163.44L160.56,111.6A11.52 11.52 0 0 0 149.04 100.08L13.68,100.08A11.52 11.52 0 0 0 2.16 111.6L2.16,163.44A11.52 11.52 0 0 0 13.68 174.96Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="81.36" y="127.44" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">.env or</text>
+<text x="81.36" y="147.6" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">instance file</text>
+<polygon points="218.16,137.52 200.88,144 200.88,131.04" style="fill:rgb(91,75,196)" />
+<path d="M160.56,137.52L209.52,137.52" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M229.68,174.96L379.44,174.96A11.52 11.52 0 0 0 390.96 163.44L390.96,111.6A11.52 11.52 0 0 0 379.44 100.08L229.68,100.08A11.52 11.52 0 0 0 218.16 111.6L218.16,163.44A11.52 11.52 0 0 0 229.68 174.96Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="304.56" y="137.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">scripts/check.sh</text>
+<path d="M506.88,71.28L606.24,71.28A11.52 11.52 0 0 0 617.76 59.76L617.76,13.68A11.52 11.52 0 0 0 606.24 2.16L506.88,2.16A11.52 11.52 0 0 0 495.36 13.68L495.36,59.76A11.52 11.52 0 0 0 506.88 71.28Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="556.56" y="36.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Make</text>
+<path d="M506.88,172.08L606.24,172.08A11.52 11.52 0 0 0 617.76 160.56L617.76,114.48A11.52 11.52 0 0 0 606.24 102.96L506.88,102.96A11.52 11.52 0 0 0 495.36 114.48L495.36,160.56A11.52 11.52 0 0 0 506.88 172.08Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="556.56" y="137.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Compose</text>
+<path d="M492.48,272.88L620.64,272.88A11.52 11.52 0 0 0 632.16 261.36L632.16,215.28A11.52 11.52 0 0 0 620.64 203.76L492.48,203.76A11.52 11.52 0 0 0 480.96 215.28L480.96,261.36A11.52 11.52 0 0 0 492.48 272.88Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="556.56" y="238.32" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">scripts/new.sh</text>
+<polygon points="495.36,36.72 478.08,43.2 478.08,30.24" style="fill:rgb(91,75,196)" />
+<path d="M390.96,137.52L434.16,137.52L434.16,36.72L486.72,36.72" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<polygon points="495.36,137.52 478.08,144 478.08,131.04" style="fill:rgb(91,75,196)" />
+<path d="M390.96,137.52L486.72,137.52" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="480.96,238.32 463.68,244.8 463.68,231.84" style="fill:rgb(91,75,196)" />
+<path d="M390.96,137.52L434.16,137.52L434.16,238.32L472.32,238.32" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+</svg>
+</div>
+
+<h2 id="supported-grammar"><a class="header" href="#supported-grammar">Supported grammar</a></h2>
+<p>An environment file may contain:</p>
+<ul>
+<li>blank lines;</li>
+<li>comments whose first character is <code>#</code>;</li>
+<li>one unquoted <code>KEY=VALUE</code> assignment per line.</li>
+</ul>
+<p>Keys use letters, digits, and underscores and cannot start with a digit. Values
+use the deliberately small common subset accepted consistently by the project:
+letters, digits, <code>.</code>, <code>_</code>, <code>/</code>, <code>:</code>, <code>@</code>, <code>,</code>, <code>+</code>, and <code>-</code>. Empty optional
+values are allowed; every required value must be nonempty.</p>
+<p>Both LF and CRLF line endings are accepted. The validator strips one terminal
+carriage return before parsing each line.</p>
+<p>The following forms are rejected rather than interpreted differently by Make,
+Compose, or a shell:</p>
+<pre><code class="language-dotenv">export IMAGE=indigo
+ IMAGE=indigo
+IMAGE =indigo
+IMAGE="indigo"
+IMAGE=indigo # comment
+IMAGE=$(command)
+</code></pre>
+<p>Put comments on their own lines. Define every active key once; duplicate
+optional keys fail just like duplicate required keys.</p>
+<h2 id="required-typed-values"><a class="header" href="#required-typed-values">Required typed values</a></h2>
+<p><code>scripts/check.sh</code> requires the image identity, instance identity, resource
+settings, publish address, and every published service port used by the base
+Compose file. It also applies these type checks:</p>
+<ul>
+<li>image tags use OCI tag-compatible characters;</li>
+<li><code>REGISTRY</code> is a hostname with an optional decimal port;</li>
+<li><code>REGISTRY_PROJECT</code> and <code>IMAGE</code> are lowercase OCI names;</li>
+<li><code>NOTEBOOK_DIGEST</code> is <code>sha256:</code> followed by 64 lowercase hexadecimal digits;</li>
+<li>host fields contain a hostname or IP address, not a URL scheme or port;</li>
+<li>shared-memory size and stop grace period use positive explicit units.</li>
+</ul>
+<p>Only required fields and documented optional overrides are accepted. Unknown
+keys fail validation instead of being silently ignored.</p>
+<h2 id="decimal-port-rules"><a class="header" href="#decimal-port-rules">Decimal port rules</a></h2>
+<p>Published ports and optional <code>INDIGO_MLX_PORT</code> must use canonical decimal
+notation from 1 through 65535. Leading zeros are rejected.</p>
+<p>Validation detects duplicate ports inside the file. It does not reserve a host
+port or guarantee that another process is not listening; Docker remains the
+authority when the stack binds its ports.</p>
+<h2 id="inference-port-contract"><a class="header" href="#inference-port-contract">Inference port contract</a></h2>
+<p>INDIGO keeps its container-side inference endpoint fixed at port <code>10732</code>. The
+Compose service, <code>llama-swap</code> listener, health checks, and generated client
+configuration all use that internal port. Change <code>INFERENCE_PUBLISHED_PORT</code> to
+publish it on a different host port; for example,
+<code>INFERENCE_PUBLISHED_PORT=20732</code> exposes the API at
+<code>http://127.0.0.1:20732/v1</code> while the container target stays <code>10732</code>.</p>
+<p>There is no internal-port setting. Compose, standalone launch commands, the
+router service, and health checks all use <code>10732</code>; use
+<code>INFERENCE_PUBLISHED_PORT</code> only to change the host-facing port.</p>
+<h2 id="error-behavior"><a class="header" href="#error-behavior">Error behavior</a></h2>
+<p>Every diagnostic names the field or line and the environment file. The
+validator reports all errors it can find in one pass, prints a final invalid
+file summary, and exits nonzero. A valid file prints the required-field count
+and exits zero.</p>
+<p><code>scripts/new.sh</code> validates its base and generated files with this same contract.
+Transactional output and base-instance collision handling belong to the
+instance-generation workflow; environment grammar validation does not modify
+files.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
+<p>Diagnose INDIGO in this order: container, router, model, then client. Each layer
+can be healthy while the next one is not.</p>
+<div style="margin:0 auto;max-width:596px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="596" height="153" viewbox="0 0 745.92 192.96">
+<path d="M13.68,132.48L134.64,132.48A11.52 11.52 0 0 0 146.16 120.96L146.16,72A11.52 11.52 0 0 0 134.64 60.48L13.68,60.48A11.52 11.52 0 0 0 2.16 72L2.16,120.96A11.52 11.52 0 0 0 13.68 132.48Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="74.16" y="96.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Container</text>
+<polygon points="210.96,96.48 193.68,102.96 193.68,90" style="fill:rgb(91,75,196)" />
+<path d="M146.16,96.48L202.32,96.48" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M222.48,132.48L329.04,132.48A11.52 11.52 0 0 0 340.56 120.96L340.56,72A11.52 11.52 0 0 0 329.04 60.48L222.48,60.48A11.52 11.52 0 0 0 210.96 72L210.96,120.96A11.52 11.52 0 0 0 222.48 132.48Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="275.76" y="96.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Router</text>
+<polygon points="405.36,96.48 388.08,102.96 388.08,90" style="fill:rgb(91,75,196)" />
+<path d="M340.56,96.48L396.72,96.48" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M416.88,132.48L537.84,132.48A11.52 11.52 0 0 0 549.36 120.96L549.36,72A11.52 11.52 0 0 0 537.84 60.48L416.88,60.48A11.52 11.52 0 0 0 405.36 72L405.36,120.96A11.52 11.52 0 0 0 416.88 132.48Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="477.36" y="96.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Model load</text>
+<polygon points="614.16,96.48 596.88,102.96 596.88,90" style="fill:rgb(91,75,196)" />
+<path d="M549.36,96.48L605.52,96.48" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M625.68,132.48L732.24,132.48A11.52 11.52 0 0 0 743.76 120.96L743.76,72A11.52 11.52 0 0 0 732.24 60.48L625.68,60.48A11.52 11.52 0 0 0 614.16 72L614.16,120.96A11.52 11.52 0 0 0 625.68 132.48Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="678.96" y="96.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Client</text>
+<text x="74.16" y="17.28" text-anchor="middle" fill="rgb(91,75,196)" dominant-baseline="central">start here</text>
+<text x="477.36" y="175.68" text-anchor="middle" fill="rgb(91,75,196)" dominant-baseline="central">advance only after each gate passes</text>
+</svg>
+</div>
+
+<h2 id="quick-diagnostics"><a class="header" href="#quick-diagnostics">Quick diagnostics</a></h2>
+<pre><code class="language-shell">make ps
+make logs
+curl --fail --silent --show-error http://127.0.0.1:10732/v1/models
+</code></pre>
+<p>For a second instance, add its environment file to every Make command, for
+example <code>make ps ENV_FILE=.env.two</code>.</p>
+<h2 id="the-container-does-not-start"><a class="header" href="#the-container-does-not-start">The container does not start</a></h2>
+<h3 id="docker-reports-no-gpu-runtime"><a class="header" href="#docker-reports-no-gpu-runtime">Docker reports no GPU runtime</a></h3>
+<p>The default Compose deployment requests a GPU and the standalone command uses
+<code>--gpus all</code>. Install the NVIDIA container toolkit or use:</p>
+<pre><code class="language-shell">make up-cpu
+</code></pre>
+<p>For the standalone targets, add <code>GPU=0</code>. These options remove the runtime GPU
+request; the current image still contains CUDA dependencies and is not yet a
+verified CUDA-free CPU inference image.</p>
+<h3 id="a-host-port-is-already-allocated"><a class="header" href="#a-host-port-is-already-allocated">A host port is already allocated</a></h3>
+<p>Validate the environment for missing, duplicate, or out-of-range values:</p>
+<pre><code class="language-shell">make check-env
+</code></pre>
+<p>This does not prove that another process is not listening. <code>scripts/new.sh</code>
+checks listening TCP ports with <code>lsof</code> when available and prints warnings, but
+it still writes the instance file. Review those warnings and choose another
+offset:</p>
+<pre><code class="language-shell">scripts/new.sh two 1000
+</code></pre>
+<p>Docker is the final authority: startup fails if it cannot bind a requested
+host port.</p>
+<h2 id="the-container-is-healthy-but-no-model-responds"><a class="header" href="#the-container-is-healthy-but-no-model-responds">The container is healthy but no model responds</a></h2>
+<p>The aggregate healthcheck proves service liveness without forcing a lazy model
+load. Confirm all of the following:</p>
+<ol>
+<li>The selected GGUF exists below <code>.indigo/models</code>.</li>
+<li><code>INDIGO_DEFAULT_MODEL_PATH</code> uses the corresponding container path below
+<code>/home/nonroot/.models</code>.</li>
+<li><code>/v1/models</code> includes the alias from <code>INDIGO_DEFAULT_MODEL</code>.</li>
+<li>A <code>/v1/chat/completions</code> request succeeds.</li>
+</ol>
+<p>Inspect the rendered values and router state:</p>
+<pre><code class="language-shell">docker compose config
+docker compose exec -T indigo \
+  cat /home/nonroot/.config/llama-swap/config.yaml
+</code></pre>
+<p>The bundled router launches <code>llama-server</code> with <code>--offline</code>; missing weights are
+not downloaded on first request. Use ACORN’s <code>download model</code> workflow or place
+the compatible GGUF file in the configured host model directory.</p>
+<h2 id="v1models-works-but-chat-fails"><a class="header" href="#v1models-works-but-chat-fails"><code>/v1/models</code> works but chat fails</a></h2>
+<p>Model discovery reflects router configuration, not a successful weight load.
+Check the container logs around the first request:</p>
+<pre><code class="language-shell">make logs
+</code></pre>
+<p>Common causes are a wrong container path, incomplete or incompatible model
+files, insufficient memory, or parameters too large for the selected host.
+Reduce <code>LLAMA_ARG_CTX_SIZE</code>, <code>LLAMA_ARG_BATCH</code>, <code>LLAMA_ARG_UBATCH</code>, or
+<code>LLAMA_ARG_N_PARALLEL</code> one at a time and retry with the intended model.</p>
+<p>The first request can legitimately be slow while the model loads. Use a bounded
+client timeout long enough for that initial load; do not infer success from an
+indefinitely hanging request.</p>
+<h2 id="opencode-selects-the-wrong-model-or-mcp-set"><a class="header" href="#opencode-selects-the-wrong-model-or-mcp-set">OpenCode selects the wrong model or MCP set</a></h2>
+<p>INDIGO seeds <code>~/.config/opencode/opencode.json</code> only when the file is absent.
+The named configuration volume survives container recreation, and changing
+<code>INDIGO_DEFAULT_MODEL</code> or switching between full and minimal mode does not
+overwrite it.</p>
+<p>Inspect the active file:</p>
+<pre><code class="language-shell">docker compose exec -T indigo \
+  cat /home/nonroot/.config/opencode/opencode.json
+</code></pre>
+<p>Update user-owned configuration deliberately. For a clean-room test, use a
+new instance name or a disposable Compose project instead of deleting a normal
+user volume.</p>
+<p>Full Compose enables Filesystem MCP, Rust Analyzer MCP, and OpenViking on first
+seed. Minimal and lean direct-image modes disable those entries because the
+services are off. An enabled MCP entry cannot make a disabled service exist.</p>
+<h2 id="openviking-is-waiting-or-unreachable"><a class="header" href="#openviking-is-waiting-or-unreachable">OpenViking is waiting or unreachable</a></h2>
+<p>OpenViking waits for a valid configuration on first use. Initialize and check
+it inside the container:</p>
+<pre><code class="language-shell">docker compose exec indigo openviking-server init
+docker compose exec indigo openviking-server doctor
+</code></pre>
+<p>Before <code>ov.conf</code> exists, the healthcheck reports OpenViking as <code>WAIT</code> without
+making the whole container unhealthy. The service retries invalid configuration
+on a bounded interval.</p>
+<p>The default listener is <code>127.0.0.1</code> inside the container because unauthenticated
+development mode cannot bind externally. Changing only the host publish address
+or port does not make it reachable from the host. External access requires an
+authenticated override and an intentionally network-facing container listener.</p>
+<h2 id="filesystem-or-rust-analyzer-mcp-is-unavailable"><a class="header" href="#filesystem-or-rust-analyzer-mcp-is-unavailable">Filesystem or Rust Analyzer MCP is unavailable</a></h2>
+<p>Confirm the full stack is in use and the services were enabled at first seed.
+Their health endpoints are:</p>
+<pre><code class="language-shell">curl --fail http://127.0.0.1:11002/healthz
+curl --fail http://127.0.0.1:11003/healthz
+</code></pre>
+<p>Rust Analyzer starts against <code>/home/nonroot/dev</code> by default. Set
+<code>RUST_ANALYZER_WORKSPACE</code> to the directory containing the intended
+<code>Cargo.toml</code> when the project is below that root.</p>
+<h2 id="apple-silicon-mlx-issues"><a class="header" href="#apple-silicon-mlx-issues">Apple Silicon MLX issues</a></h2>
+<ul>
+<li>A GGUF file is not an MLX model; use an MLX-format directory or Hugging Face
+MLX repository.</li>
+<li><code>http://127.0.0.1:10733/</code> returning 404 is expected. Check <code>/health</code>.</li>
+<li>Port 10733 is the native host server; clients should normally use INDIGO’s
+routed endpoint on 10732.</li>
+<li>If the host service settings changed, run <code>make down-mlx</code> before restarting.</li>
+<li>Inspect <code>.indigo/mlx/*.log</code> and run <code>make mlx-status</code> for launch-agent state.</li>
+</ul>
+<p>The recorded tool-capable acceptance checkpoint is
+<code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code>. The earlier GPT-OSS checkpoint is
+retained as incompatible protocol evidence in <a href="#platform-evidence">platform support</a>.</p>
+<h2 id="persistence-and-cleanup"><a class="header" href="#persistence-and-cleanup">Persistence and cleanup</a></h2>
+<p><code>make down</code> removes the Compose container and network, not named volumes or
+host bind-mounted state. Default host-visible data is under <code>.indigo/</code>;
+OpenCode, Codex, OpenViking, Pinokio, and Cargo state is in named volumes.</p>
+<p>Before removing a volume, identify its Compose project and back up any user
+configuration. Use a new test-owned project when the goal is to reproduce
+first-run seeding without risking normal state.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="performance-measurements"><a class="header" href="#performance-measurements">Performance measurements</a></h1>
+<p>INDIGO treats build speed, image size, and idle resource use as measurements,
+not proxies for energy use. Record the Docker host, exact repository revision,
+image identity, and measurement method with every result. Do not compare runs
+from different hosts or input revisions as if they were controlled before/after
+results.</p>
+<div style="margin:0 auto;max-width:684px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="684" height="180" viewbox="0 0 900.72 237.6">
+<path d="M13.68,156.24L177.84,156.24A11.52 11.52 0 0 0 189.36 144.72L189.36,92.88A11.52 11.52 0 0 0 177.84 81.36L13.68,81.36A11.52 11.52 0 0 0 2.16 92.88L2.16,144.72A11.52 11.52 0 0 0 13.68 156.24Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="95.76" y="108.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Host + revision +</text>
+<text x="95.76" y="128.88" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">image identity</text>
+<path d="M290.88,77.04L419.04,77.04A11.52 11.52 0 0 0 430.56 65.52L430.56,13.68A11.52 11.52 0 0 0 419.04 2.16L290.88,2.16A11.52 11.52 0 0 0 279.36 13.68L279.36,65.52A11.52 11.52 0 0 0 290.88 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="354.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Cold / warm</text>
+<text x="354.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">build</text>
+<path d="M290.88,235.44L419.04,235.44A11.52 11.52 0 0 0 430.56 223.92L430.56,172.08A11.52 11.52 0 0 0 419.04 160.56L290.88,160.56A11.52 11.52 0 0 0 279.36 172.08L279.36,223.92A11.52 11.52 0 0 0 290.88 235.44Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="354.96" y="187.92" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Settled idle</text>
+<text x="354.96" y="208.08" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">samples</text>
+<polygon points="279.36,39.6 262.08,46.08 262.08,33.12" style="fill:rgb(91,75,196)" />
+<path d="M189.36,118.8L225.36,118.8L225.36,39.6L270.72,39.6" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<polygon points="279.36,198 262.08,204.48 262.08,191.52" style="fill:rgb(91,75,196)" />
+<path d="M189.36,118.8L225.36,118.8L225.36,198L270.72,198" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<path d="M550.08,156.24L678.24,156.24A11.52 11.52 0 0 0 689.76 144.72L689.76,92.88A11.52 11.52 0 0 0 678.24 81.36L550.08,81.36A11.52 11.52 0 0 0 538.56 92.88L538.56,144.72A11.52 11.52 0 0 0 550.08 156.24Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="614.16" y="118.8" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Raw evidence</text>
+<polygon points="538.56,118.8 521.28,125.28 521.28,112.32" style="fill:rgb(91,75,196)" />
+<path d="M430.56,39.6L466.56,39.6L466.56,118.8L529.92,118.8" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<polygon points="538.56,118.8 521.28,125.28 521.28,112.32" style="fill:rgb(91,75,196)" />
+<path d="M430.56,198L466.56,198L466.56,118.8L529.92,118.8" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<polygon points="747.36,118.8 730.08,125.28 730.08,112.32" style="fill:rgb(91,75,196)" />
+<path d="M689.76,118.8L738.72,118.8" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M758.88,156.24L887.04,156.24A11.52 11.52 0 0 0 898.56 144.72L898.56,92.88A11.52 11.52 0 0 0 887.04 81.36L758.88,81.36A11.52 11.52 0 0 0 747.36 92.88L747.36,144.72A11.52 11.52 0 0 0 758.88 156.24Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="822.96" y="108.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Controlled</text>
+<text x="822.96" y="128.88" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">comparison</text>
+</svg>
+</div>
+
+<h2 id="reproduce-a-build-measurement"><a class="header" href="#reproduce-a-build-measurement">Reproduce a build measurement</a></h2>
+<p><code>scripts/benchmark.sh</code> writes disposable evidence below
+<code>.indigo/benchmarks</code> by default. That directory is excluded from the Docker
+build context and is not committed. The benchmark never downloads a model.</p>
+<p>On a clean checkout, capture the host and a cold CPU build:</p>
+<pre><code class="language-shell">scripts/benchmark.sh host
+scripts/benchmark.sh build baseline-cold indigo:benchmark-cold \
+  --no-cache \
+  --build-arg NOTEBOOK_VERSION=1.0.5 \
+  --build-arg NOTEBOOK_DIGEST=sha256:c3256bd1d46ffd71f6c7b95cc0da7cca1c2ddc417070f3a7622bd557838be7dd \
+  --build-arg INDIGO_LLAMA_BACKEND=cpu \
+  --build-arg INDIGO_LLAMA_BUILD_JOBS=2 \
+  .
+</code></pre>
+<p>Repeat the same command without <code>--no-cache</code> and with a distinct label and tag
+to capture a warm build. For the service-edit cache test, change only a copied
+service script, repeat the warm build, and inspect <code>build.log</code> for the inference
+compile step. Restore the test edit afterward. A successful isolation result
+shows the expensive llama.cpp build layer as cached while the service-copy
+layer is rebuilt.</p>
+<p>Each build directory contains the exact command, elapsed wall time, status,
+image ID, local image size, available digest, BuildKit metadata, host metadata,
+and the plain BuildKit log. Wall time and image bytes are directly measured.
+They do not by themselves establish lower energy use.</p>
+<h2 id="reproduce-idle-measurements"><a class="header" href="#reproduce-idle-measurements">Reproduce idle measurements</a></h2>
+<p>Start the exact stack or preset under test without downloading or loading a
+model.</p>
+<p>The minimal Compose preset can be rendered and started alongside the CPU and
+isolated-storage overrides:</p>
+<pre><code class="language-shell">docker compose -f compose.yaml -f compose.cpu.yaml \
+  -f compose.isolated.yaml -f compose.minimal.yaml config --quiet
+docker compose -f compose.yaml -f compose.cpu.yaml \
+  -f compose.isolated.yaml -f compose.minimal.yaml up -d
+</code></pre>
+<p>Minimal mode defaults to an 8,192-token context, a 512-token logical batch, a
+256-token physical batch, and one parallel inference slot. Set
+<code>LLAMA_ARG_CTX_SIZE</code>, <code>LLAMA_ARG_BATCH</code>, <code>LLAMA_ARG_UBATCH</code>, or
+<code>LLAMA_ARG_N_PARALLEL</code> before Compose to tune them. Context, batch, and
+parallelism affect model-loaded memory and throughput; idle-without-model
+measurements do not establish their loaded-model cost.</p>
+<p>After its services settle, pass the running container name to the benchmark:</p>
+<pre><code class="language-shell">INDIGO_BENCHMARK_SAMPLES=6 INDIGO_BENCHMARK_INTERVAL=10 \
+  scripts/benchmark.sh idle full-stack indigo
+</code></pre>
+<p>The benchmark records raw Docker CPU percentage, memory usage and percentage,
+network I/O, block I/O, and process count for every sample. It also preserves
+the container inspection document so the image and environment can be audited.
+The benchmark does not start, stop, or remove containers.</p>
+<p>Host power is reported as <code>unavailable</code> unless
+<code>INDIGO_POWER_READER=/path/to/executable</code> names an executable that prints one
+numeric watts reading per invocation. Power readings from different scopes
+(whole host, package, GPU, or outlet) are not interchangeable; document the
+reader and scope beside the result.</p>
+<h2 id="recorded-comparison"><a class="header" href="#recorded-comparison">Recorded comparison</a></h2>
+<p>The baseline below used commit <code>c70dba762ef17a93c9da080a4341a6e29a864916</code>
+plus the benchmark script and documentation, before the Dockerfile optimization.
+It ran on Docker host <code>Dante</code> (Ubuntu 24.04.5 LTS, ARM64, 20 CPUs,
+130,594,156,544 bytes RAM, Docker Engine 29.1.3). The CPU image used the pinned
+Notebook 1.0.5 digest and two llama.cpp build jobs. No model was downloaded or
+loaded. The full-service idle container enabled inference, both MCP services,
+OpenViking, and Pinokio; six samples over 57 seconds averaged 5.32% Docker CPU
+and 893.4 MiB RAM. Host power was not available. The local image ID was
+<code>sha256:bdc30f3c2727b3aa9360a8264d41e7f964d042b6806ec1df025e4f4bd5f0fda0</code>.</p>
+<p>Preserve raw evidence outside Git or attach it to the release/CI run; record
+only the compact, reviewable result in this document.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Revision and mode</th><th>Host</th><th style="text-align: right">Build time</th><th style="text-align: right">Image size</th><th>Idle CPU/RAM</th><th>Power</th></tr>
+</thead>
+<tbody>
+<tr><td>Baseline cold / warm; full services idle</td><td>Dante, ARM64, 20 CPUs</td><td style="text-align: right">519s / 5s</td><td style="text-align: right">10,164,209,027 bytes</td><td>5.32% / 893.4 MiB</td><td>Not available</td></tr>
+<tr><td>Optimized cold / warm; service-only edit</td><td>Dante, ARM64, 20 CPUs</td><td style="text-align: right">328s / 7s; edit 6s</td><td style="text-align: right">10,164,224,672 bytes</td><td>Not measured</td><td>Not available</td></tr>
+<tr><td>Minimal preset idle</td><td>Dante, ARM64, 20 CPUs</td><td style="text-align: right">Not applicable</td><td style="text-align: right">Same optimized image</td><td>4.49% / 354.4 MiB</td><td>Not available</td></tr>
+</tbody>
+</table>
+</div>
+<p>The minimal preset measurement used the same no-model method and six samples
+over 57 seconds. Relative to the full-service baseline it reduced observed idle
+Docker CPU by 15.6% and RAM by 60.3%. These are host-specific runtime results,
+not energy measurements.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="platform-evidence"><a class="header" href="#platform-evidence">Platform evidence</a></h1>
+<p>Indigo currently publishes one Linux image that installs a CUDA toolkit and builds a CUDA-capable <code>llama-server</code>.
+Disabling a runtime GPU reservation does not remove those image dependencies.
+The CI workflow builds a CPU validation image on an Ubuntu runner, checks Compose rendering on Windows, and includes a disposable startup smoke check. This checks startup without requiring a CUDA toolkit or GPU on the hosted runner; it does not validate the default CUDA image or serve a model.
+The Apple Silicon runs below verify the complete native MLX, container-router,
+and OpenCode path. A later image repair also restored full ARM64 container
+health, and a full stop/restart preserved both router and client configuration.</p>
+<div style="margin:0 auto;max-width:479px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="479" height="149" viewbox="0 0 666.72 208.8">
+<path d="M13.68,77.04L156.24,77.04A11.52 11.52 0 0 0 167.76 65.52L167.76,13.68A11.52 11.52 0 0 0 156.24 2.16L13.68,2.16A11.52 11.52 0 0 0 2.16 13.68L2.16,65.52A11.52 11.52 0 0 0 13.68 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="84.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Linux / Windows</text>
+<text x="84.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">client</text>
+<path d="M269.28,77.04L404.64,77.04A11.52 11.52 0 0 0 416.16 65.52L416.16,13.68A11.52 11.52 0 0 0 404.64 2.16L269.28,2.16A11.52 11.52 0 0 0 257.76 13.68L257.76,65.52A11.52 11.52 0 0 0 269.28 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="336.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO router</text>
+<text x="336.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10732</text>
+<path d="M524.88,77.04L653.04,77.04A11.52 11.52 0 0 0 664.56 65.52L664.56,13.68A11.52 11.52 0 0 0 653.04 2.16L524.88,2.16A11.52 11.52 0 0 0 513.36 13.68L513.36,65.52A11.52 11.52 0 0 0 524.88 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="588.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Container</text>
+<text x="588.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">llama.cpp</text>
+<polygon points="257.76,39.6 240.48,46.08 240.48,33.12" style="fill:rgb(91,75,196)" />
+<path d="M167.76,39.6L249.12,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="513.36,39.6 496.08,46.08 496.08,33.12" style="fill:rgb(91,75,196)" />
+<path d="M416.16,39.6L504.72,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M13.68,206.64L156.24,206.64A11.52 11.52 0 0 0 167.76 195.12L167.76,143.28A11.52 11.52 0 0 0 156.24 131.76L13.68,131.76A11.52 11.52 0 0 0 2.16 143.28L2.16,195.12A11.52 11.52 0 0 0 13.68 206.64Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="84.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">macOS</text>
+<text x="84.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">client</text>
+<path d="M269.28,206.64L404.64,206.64A11.52 11.52 0 0 0 416.16 195.12L416.16,143.28A11.52 11.52 0 0 0 404.64 131.76L269.28,131.76A11.52 11.52 0 0 0 257.76 143.28L257.76,195.12A11.52 11.52 0 0 0 269.28 206.64Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="336.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO router</text>
+<text x="336.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10732</text>
+<path d="M524.88,206.64L653.04,206.64A11.52 11.52 0 0 0 664.56 195.12L664.56,143.28A11.52 11.52 0 0 0 653.04 131.76L524.88,131.76A11.52 11.52 0 0 0 513.36 143.28L513.36,195.12A11.52 11.52 0 0 0 524.88 206.64Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="588.96" y="159.12" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Native MLX</text>
+<text x="588.96" y="179.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10733</text>
+<polygon points="257.76,169.2 240.48,175.68 240.48,162.72" style="fill:rgb(91,75,196)" />
+<path d="M167.76,169.2L249.12,169.2" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="513.36,169.2 496.08,175.68 496.08,162.72" style="fill:rgb(91,75,196)" />
+<path d="M416.16,169.2L504.72,169.2" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+</svg>
+</div>
+
+<h2 id="evidence-matrix"><a class="header" href="#evidence-matrix">Evidence matrix</a></h2>
+<p>The table below separates the launch path each platform is <em>configured</em> to use from the runtime evidence actually <em>recorded</em> for it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Host and architecture</th><th>Configured launch path</th><th>Runtime evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Linux x86_64 with NVIDIA</td><td><code>make run</code> or <code>docker compose up</code></td><td>Image build configured in CI; no recorded model-serving result</td></tr>
+<tr><td>Linux x86_64 without GPU</td><td><code>make run GPU=0</code> or <code>compose.cpu.yaml</code></td><td>GPU request removed; current image remains CUDA-based; no recorded model-serving result</td></tr>
+<tr><td>Windows x86_64 with WSL2 and NVIDIA</td><td>Compose or standalone GPU launch</td><td>Compose rendering checked in CI; no recorded runtime result</td></tr>
+<tr><td>Windows x86_64 with WSL2, CPU only</td><td><code>compose.cpu.yaml</code> or <code>make run GPU=0</code></td><td>Compose rendering checked in CI; no recorded runtime result</td></tr>
+<tr><td>macOS Intel, Docker Linux VM</td><td>CPU launch without <code>--gpus all</code></td><td>No recorded runtime result</td></tr>
+<tr><td>macOS Apple Silicon, Docker Linux VM</td><td><code>make up-mlx MLX_MODEL=...</code>, ARM64 CPU INDIGO image and native host MLX</td><td>Clean routed streaming, a structured tool-result round trip, default OpenCode selection, and full stop/restart preservation passed with the qualified Qwen3 checkpoint; the pinned code-server overlay and full container runtime smoke also passed on ARM64</td></tr>
+<tr><td>Linux with AMD GPU</td><td>CPU launch only</td><td>No accelerated backend packaged</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="cpu-only-launch"><a class="header" href="#cpu-only-launch">CPU-only launch</a></h2>
+<p>For a standalone image, <code>GPU=0</code> omits Docker’s <code>--gpus all</code> flag from both <code>make start</code> and <code>make run</code>; the default remains <code>GPU=1</code>.
+For Compose, combine <code>compose.yaml</code> with <code>compose.cpu.yaml</code> to remove its GPU reservation.
+Both paths only drop the runtime GPU request — the published image still bundles the CUDA toolkit.
+A verified CPU inference path therefore remains future work: it needs a separate CUDA-free build plus a small-model completion on a CPU-only Docker host.</p>
+<h2 id="apple-silicon-mlx"><a class="header" href="#apple-silicon-mlx">Apple Silicon (MLX)</a></h2>
+<p>The MLX path uses a separate ARM64 Notebook base image, a CUDA-free INDIGO build, and a native macOS <code>mlx-lm</code> process.
+<code>llama-swap</code> routes <code>mlx/default_model</code> through <code>host.docker.internal</code> while keeping the published INDIGO endpoint on host loopback.
+Router liveness does not prove model serving: the Mac acceptance run must include a streamed response and a tool call through port 10732.</p>
+<h3 id="acceptance-run-2026-10-27"><a class="header" href="#acceptance-run-2026-10-27">Acceptance run, 2026-10-27</a></h3>
+<ul>
+<li>Host: MacBook Pro Mac16,5, Apple M4 Max, 48 GB RAM, macOS 26.7.1; Docker Engine 29.9.1, Linux arm64.</li>
+<li>Image: <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code>, local image ID <code>sha256:4b5de771b1149aa5ac271958b04e8716c88745443fb5863200537f1e051dea34</code>, built from Notebook 1.0.5 multi-platform index <code>sha256:c3256bd1d46ffd71f6c7b95cc0da7cca1c2ddc417070f3a7622bd557838be7dd</code>.</li>
+<li>Native server: <code>mlx-lm==0.32.2</code>; checkpoint <code>mlx-community/gpt-oss-20b-MXFP4-Q8</code>, converted by its publisher with mlx-lm 0.27.0. SHA-256 of weight shards <code>model-00001</code>/<code>00002</code>/<code>00003</code>: <code>57f4846924652b1b23537c6c6d6b65f64fde811e47369d4e23c5c45b4d7584a7</code>, <code>4a862a873080e489db16125877e19553b958562ff4dd0246135bc061c3293652</code>, <code>16c32bb8dbd1fa8d556815706589d6d6480d29946196cd2fe2b721d4daf84132</code>.</li>
+<li><code>make mlx-model-check</code>, <code>docker compose -f compose.yaml -f compose.mlx.yaml config --quiet</code>, and <code>make image-smoke VERSION=0.1.4-mlx-arm64</code> passed. <code>make up-mlx</code> started native MLX and the container router. After rebuilding against the pinned base and recreating the container, <code>python3 scripts/mlx-acceptance.py</code> passed native <code>/health</code>, native <code>/v1/models</code>, and routed <code>/v1/models</code> (<code>mlx/default_model</code>).</li>
+<li>The routed streamed completion included raw <code>&lt;|channel|&gt;analysis</code> and <code>&lt;|message|&gt;</code> control tokens. A request for <code>get_temperature</code> produced a textual <code>to=functions.get_temperature</code> sequence in <code>message.content</code>, with no structured <code>tool_calls</code>. The tool-result round trip and OpenCode client selection therefore remain unverified. The local <code>mlx-lm</code> tokenizer parser inference has no parser match for this checkpoint’s template; whether a different supported checkpoint or host-server fix resolves both output defects requires a new acceptance run.</li>
+<li><code>make runtime-smoke IMAGE_REF=ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code> timed out: Verdaccio, Jupyter, Marimo, and the inference router passed, but code-server was unreachable. The inherited <code>/app/code-server/lib/node</code> in the pinned ARM64 image has ELF machine ID 62 (x86-64); its service log repeats <code>rosetta error: failed to open elf at /lib64/ld-linux-x86-64.so.2</code>. This is the failure repaired by the later pinned overlay recorded below.</li>
+</ul>
+<h3 id="mlx-protocol-diagnosis-2026-10-31"><a class="header" href="#mlx-protocol-diagnosis-2026-10-31">MLX protocol diagnosis, 2026-10-31</a></h3>
+<ul>
+<li>The installed and latest released server is still <code>mlx-lm==0.32.2</code>. The downloaded GPT-OSS checkpoint has a complete Harmony chat template but does not declare an <code>mlx-lm</code> <code>tool_parser_type</code>; the released server’s parser inference has no GPT-OSS/Harmony match. Its recorded runtime warning, <code>Received tools but model does not support tool calling</code>, is therefore a server/checkpoint protocol mismatch rather than a router defect.</li>
+<li>Upstream <a href="https://github.com/ml-explore/mlx-lm/issues/875">issue 875</a> remains open and records the same GPT-OSS channel leakage, missing or unreliable structured calls, and especially poor tool reliability for 20B variants. The upstream <a href="https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2">0.32.2 release</a> contains no GPT-OSS protocol adapter. Do not add output filtering or accept recovered textual calls as structured API compatibility.</li>
+<li>The qualified contract is <code>mlx-lm==0.32.2</code> with <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code> at Hugging Face revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>. Its tokenizer explicitly selects the supported <code>json_tools</code> parser. Keep the GPT-OSS hashes above as failing evidence; do not rewrite its tokenizer files or use it for the routed acceptance gate.</li>
+</ul>
+<h3 id="compatible-protocol-run-2026-10-31"><a class="header" href="#compatible-protocol-run-2026-10-31">Compatible protocol run, 2026-10-31</a></h3>
+<ul>
+<li>Host and image: the same MacBook Pro M4 Max and <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code> described above. Native MLX ran in a test-owned launch agent on port 10735; an isolated <code>indigo-plt04</code> Compose project routed <code>mlx/default_model</code> through port 10732.</li>
+<li>Checkpoint: <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code>, revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>; <code>model.safetensors</code> SHA-256 <code>2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f</code>; tokenizer config SHA-256 <code>4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9</code>.</li>
+<li><code>python3 scripts/mlx-model-check.py</code> reported one complete 2,263,022,417-byte weight shard. Running <code>scripts/mlx-acceptance.py</code> directly against the native server and again through <code>llama-swap</code> produced a clean streamed <code>INDIGO_READY</code>, a structured <code>get_temperature({"city":"Boston"})</code> call with an ID, and a final response using the supplied <code>17</code> degree result. No channel markers or textual pseudo-calls appeared.</li>
+<li>This closed the MLX server/checkpoint output-contract defect. The later ARM64 code-server repair and complete client/restart run below supplied the remaining acceptance evidence.</li>
+</ul>
+<h3 id="arm64-code-server-repair-2026-11-01"><a class="header" href="#arm64-code-server-repair-2026-11-01">ARM64 code-server repair, 2026-11-01</a></h3>
+<ul>
+<li>Host: Docker host <code>Dante</code>, Ubuntu 24.04.5 LTS, Linux ARM64, Docker Engine 29.1.3.</li>
+<li>Image: local <code>indigo:code-server-arm64</code>, ID <code>sha256:b4fc9d782b9d2e0d5b3223a4533a044c56c64e32e626d8ab0f73ef9b3b9260cc</code>, 10,819,992,942 bytes. The build reused the inference and dependency layers and completed in 10 seconds.</li>
+<li>Repair input: official code-server 4.143.1 multi-platform image index <code>sha256:377b66bec5645510ed52549bb00e648c273edc604d230a3f90fd2b2433afcb97</code>. INDIGO copies the complete matching bundle over the inherited <code>/app/code-server</code> tree so Node and native modules move together.</li>
+<li><code>/app/code-server/lib/node</code>, Argon2, node-pty, spdlog, Parcel watcher, and SQLite native modules all reported ELF machine <code>AArch64</code>; <code>code-server --version</code> reported 4.143.1 / Code 1.143.1.</li>
+<li><code>scripts/runtime-smoke.sh indigo:code-server-arm64</code> passed code-server, Verdaccio, Jupyter, Marimo, inference-router, Filesystem MCP, Rust Analyzer MCP, both MCP protocol probes, and graceful shutdown. The disposable container was removed.</li>
+</ul>
+<h3 id="complete-client-and-restart-run-2026-11-01"><a class="header" href="#complete-client-and-restart-run-2026-11-01">Complete client and restart run, 2026-11-01</a></h3>
+<ul>
+<li>Host: MacBook Pro Mac16,5, Apple M4 Max with 16 cores and 48 GB RAM, macOS 26.7.1. Docker Desktop used a Linux ARM64 engine. The final locally built image was <code>ghcr.io/jhwohlgemuth/indigo:0.1.4-mlx-arm64</code>, image ID <code>sha256:c5f0ac6229bd916dfdeaa4c4c49253e7a2129196cac871caf424401b8a97bf15</code>, built from the current repository and the pinned Notebook and code-server inputs above.</li>
+<li>Native server and model: <code>mlx-lm==0.32.2</code>; <code>mlx-community/Qwen3-4B-Instruct-2507-4bit</code> revision <code>50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b</code>; <code>model.safetensors</code> SHA-256 <code>2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f</code>. The local <code>config.json</code> and <code>tokenizer.json</code> hashes were <code>574349e5a343236546fda55e4744a76e181f534182d7dc60ff1bad7e7a502849</code> and <code>aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4</code>.</li>
+<li>Isolation: the run used Compose project <code>indigo-plt03</code>, native port 10733, project-owned named volumes, and router state under <code>.indigo/plt03/llama-swap</code>. Starting with <code>make up-mlx</code> made native <code>/health</code> ready and exposed the router on 10732. <code>python3 scripts/mlx-acceptance.py</code> passed routed model discovery, streamed <code>INDIGO_READY</code>, the structured <code>get_temperature({"city":"Boston"})</code> call, and the final response using the supplied <code>17</code> degree result.</li>
+<li>OpenCode 2.1.3 loaded the persisted default <code>indigo/mlx/default_model</code>. Running <code>opencode run --format json</code> without <code>--model</code> returned <code>OPENCODE_MLX_READY</code>, proving client selection through the configured default rather than a command-line override.</li>
+<li>Before shutdown, SHA-256 was <code>649748bb29bc0566e33d360fef1edb2268be137dac8d9f7ad3bb62d96f2965d6</code> for <code>/home/nonroot/.config/opencode/opencode.json</code> and <code>0d6269cc535bedfeb3afff7cd7047ed73c18cf73702cf7a7bc5fac15274ea260</code> for <code>/home/nonroot/.config/llama-swap/config.yaml</code>. <code>make down-mlx</code> removed the container/network and stopped <code>org.indigo.mlx.indigo-plt03</code>; <code>make up-mlx</code> rebuilt and recreated the stack. Both hashes were identical after restart.</li>
+<li>After restart, <code>python3 scripts/mlx-acceptance.py</code> passed the complete routed protocol suite again, and default-model <code>opencode run --format json</code> returned <code>OPENCODE_MLX_RESTART_READY</code>. This closes the Apple Silicon MLX acceptance gate. It establishes the baseline required for optional Uzu evaluation; it does not itself validate Uzu.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="indigo-architecture--isolated-native-development-instance-for-generative-operations"><a class="header" href="#indigo-architecture--isolated-native-development-instance-for-generative-operations">Indigo architecture — Isolated Native Development Instance for Generative Operations</a></h1>
+<p>Indigo is an agentic developer environment rather than an agent framework. <strong>Indigo = I</strong>solated <strong>N</strong>ative <strong>D</strong>evelopment <strong>I</strong>nstance for <strong>G</strong>enerative <strong>O</strong>perations — local-first, agents-first, development-focused (formal verification lives in <code>gold</code>).
+Its default path keeps model execution local while exposing standard APIs to
+agents both inside and outside the Compose network.</p>
+<div style="margin:0 auto;max-width:471px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="471" height="334" viewbox="0 0 629.28 446.4">
+<path d="M13.68,199.44L134.64,199.44A11.52 11.52 0 0 0 146.16 187.92L146.16,136.08A11.52 11.52 0 0 0 134.64 124.56L13.68,124.56A11.52 11.52 0 0 0 2.16 136.08L2.16,187.92A11.52 11.52 0 0 0 13.68 199.44Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="74.16" y="151.92" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Persistent</text>
+<text x="74.16" y="172.08" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">models</text>
+<polygon points="200.88,162 183.6,168.48 183.6,155.52" style="fill:rgb(91,75,196)" />
+<path d="M146.16,162L192.24,162" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M212.4,199.44L333.36,199.44A11.52 11.52 0 0 0 344.88 187.92L344.88,136.08A11.52 11.52 0 0 0 333.36 124.56L212.4,124.56A11.52 11.52 0 0 0 200.88 136.08L200.88,187.92A11.52 11.52 0 0 0 212.4 199.44Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="272.88" y="151.92" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">llama-swap</text>
+<text x="272.88" y="172.08" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:10732</text>
+<polygon points="399.6,162 382.32,168.48 382.32,155.52" style="fill:rgb(91,75,196)" />
+<path d="M344.88,162L390.96,162" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M411.12,199.44L532.08,199.44A11.52 11.52 0 0 0 543.6 187.92L543.6,136.08A11.52 11.52 0 0 0 532.08 124.56L411.12,124.56A11.52 11.52 0 0 0 399.6 136.08L399.6,187.92A11.52 11.52 0 0 0 411.12 199.44Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="471.6" y="151.92" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">OpenCode +</text>
+<text x="471.6" y="172.08" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Codex</text>
+<polygon points="598.32,162 581.04,168.48 581.04,155.52" style="fill:rgb(91,75,196)" />
+<path d="M543.6,162L589.68,162" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<circle cx="612.72" cy="162" r="14.4" style="fill:rgb(255,255,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<circle cx="612.72" cy="162" r="7.2" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+<path d="M403.92,77.04L539.28,77.04A11.52 11.52 0 0 0 550.8 65.52L550.8,13.68A11.52 11.52 0 0 0 539.28 2.16L403.92,2.16A11.52 11.52 0 0 0 392.4 13.68L392.4,65.52A11.52 11.52 0 0 0 403.92 77.04Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="471.6" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">shell setup +</text>
+<text x="471.6" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">ACORN sync</text>
+<polygon points="471.6,124.56 465.12,107.28 478.08,107.28" style="fill:rgb(91,75,196)" />
+<path d="M471.6,77.04L471.6,115.92" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M393.12,321.84L550.08,321.84A11.52 11.52 0 0 0 561.6 310.32L561.6,258.48A11.52 11.52 0 0 0 550.08 246.96L393.12,246.96A11.52 11.52 0 0 0 381.6 258.48L381.6,310.32A11.52 11.52 0 0 0 393.12 321.84Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="471.6" y="274.32" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Filesystem + Rust</text>
+<text x="471.6" y="294.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Analyzer MCP</text>
+<polygon points="471.6,199.44 478.08,216.72 465.12,216.72" style="fill:rgb(91,75,196)" />
+<path d="M471.6,246.96L471.6,208.08" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M212.4,321.84L333.36,321.84A11.52 11.52 0 0 0 344.88 310.32L344.88,258.48A11.52 11.52 0 0 0 333.36 246.96L212.4,246.96A11.52 11.52 0 0 0 200.88 258.48L200.88,310.32A11.52 11.52 0 0 0 212.4 321.84Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="272.88" y="274.32" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">OpenViking</text>
+<text x="272.88" y="294.48" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:1933</text>
+<polygon points="272.88,246.96 266.4,229.68 279.36,229.68" style="fill:rgb(91,75,196)" />
+<path d="M272.88,199.44L272.88,238.32" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M13.68,444.24L134.64,444.24A11.52 11.52 0 0 0 146.16 432.72L146.16,380.88A11.52 11.52 0 0 0 134.64 369.36L13.68,369.36A11.52 11.52 0 0 0 2.16 380.88L2.16,432.72A11.52 11.52 0 0 0 13.68 444.24Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="74.16" y="396.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Pinokio</text>
+<text x="74.16" y="416.88" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:42000</text>
+<path d="M212.4,444.24L333.36,444.24A11.52 11.52 0 0 0 344.88 432.72L344.88,380.88A11.52 11.52 0 0 0 333.36 369.36L212.4,369.36A11.52 11.52 0 0 0 200.88 380.88L200.88,432.72A11.52 11.52 0 0 0 212.4 444.24Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="272.88" y="396.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Caddy proxy</text>
+<text x="272.88" y="416.88" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">:8080</text>
+<path d="M411.12,444.24L532.08,444.24A11.52 11.52 0 0 0 543.6 432.72L543.6,380.88A11.52 11.52 0 0 0 532.08 369.36L411.12,369.36A11.52 11.52 0 0 0 399.6 380.88L399.6,432.72A11.52 11.52 0 0 0 411.12 444.24Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="471.6" y="396.72" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Dynamic</text>
+<text x="471.6" y="416.88" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">web apps</text>
+<polygon points="200.88,406.8 183.6,413.28 183.6,400.32" style="fill:rgb(91,75,196)" />
+<path d="M146.16,406.8L192.24,406.8" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="399.6,406.8 382.32,413.28 382.32,400.32" style="fill:rgb(91,75,196)" />
+<path d="M344.88,406.8L390.96,406.8" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+</svg>
+</div>
+
+<h2 id="operating-modes"><a class="header" href="#operating-modes">Operating modes</a></h2>
+<p>The published image and the full Compose deployment deliberately have different
+defaults:</p>
+<ul>
+<li>A direct <code>docker run</code> enables inference and the base notebook services. The
+optional Indigo services remain dormant and are omitted from health checks.</li>
+<li><code>docker compose up</code> enables all Indigo services and publishes their ports on
+host loopback. Workspace, model, and router-configuration directories are
+host-visible under <code>.indigo/</code> unless their paths are overridden.</li>
+<li><code>compose.isolated.yaml</code> replaces those three bind mounts with Docker-managed
+volumes. <code>compose.cpu.yaml</code> removes the NVIDIA GPU reservation. The overrides
+are composable.</li>
+</ul>
+<p>The default modes use the same image. <code>INDIGO_ENABLE_INFERENCE</code>,
+<code>INDIGO_ENABLE_FILESYSTEM</code>, <code>INDIGO_ENABLE_RUST_ANALYZER</code>,
+<code>INDIGO_ENABLE_OPENVIKING</code>, and <code>INDIGO_ENABLE_PINOKIO</code> control the optional
+service processes and their health obligations.</p>
+<p>The opt-in Apple Silicon mode uses a CUDA-free ARM64 image and a native host <code>mlx-lm</code> process.
+Its separate <code>llama-swap</code> configuration declares the host server as a peer reachable through Docker Desktop.
+OpenCode still uses the container router on port 10732, with <code>mlx/default_model</code> selected initially.</p>
+<h2 id="service-boundaries"><a class="header" href="#service-boundaries">Service boundaries</a></h2>
+<ul>
+<li><code>indigo</code> owns the workstation, local inference, agent defaults, shared
+workspace/model volumes, and the s6-supervised OpenViking, Pinokio,
+Filesystem MCP, and Rust Analyzer MCP services.</li>
+<li><code>/etc/services.d/openviking</code> runs the pinned Python package and owns its
+configuration, context data, REST API, Studio, and MCP endpoint.</li>
+<li><code>/etc/services.d/pinokio</code> runs the official headless backend at a pinned
+commit. Its managed Caddy process discovers app ports in the same container,
+including apps that bind only to loopback.</li>
+<li>MCP services use Streamable HTTP. Filesystem runs through a pinned
+Supergateway runtime, while Rust Analyzer uses the same gateway with a pinned
+MCP bridge and toolchain against the shared workspace. Formal verification
+(Lean) is provided by the standalone <code>mcp-lean</code> service in <code>jhwohlgemuth/gold</code>
+(<code>--profile formal</code>).</li>
+</ul>
+<p>Indigo-local clients reach the integrated MCPs over container loopback. Host
+clients use Compose’s published loopback ports for the MCP services with
+network-facing listeners. OpenViking binds container loopback by default, so
+its published port does not provide host access.</p>
+<p>Host configuration has two owners. <code>jhwohlgemuth/my-shell-setup</code> installs the
+host tools and distributes base OpenCode/Codex configuration, including MCP
+endpoints. <code>acorn sync</code> reconciles ACORN’s model inventory into supported host
+clients, with OpenCode as Indigo’s primary target. Indigo provides
+canonical host MCP templates but does not write host dotfiles. ACORN does not
+currently configure Codex, so Codex remains owned by the shell setup plus its
+Indigo MCP template.</p>
+<p>On first start, Indigo renders its bundled <code>llama-swap</code> and OpenCode templates
+from <code>INDIGO_DEFAULT_MODEL</code> and <code>INDIGO_DEFAULT_MODEL_PATH</code>. Existing files are
+never replaced. This lets a direct image run have useful defaults while keeping
+user- or ACORN-managed configuration authoritative.</p>
+<h2 id="base-image-contract"><a class="header" href="#base-image-contract">Base-image contract</a></h2>
+<p>The workstation builds on the explicitly versioned Gold Notebook image and
+relies on:</p>
+<ul>
+<li>The <code>nonroot</code> user and <code>/home/nonroot</code> home directory</li>
+<li>Homebrew at <code>/home/linuxbrew/.linuxbrew</code></li>
+<li>s6-overlay with <code>/init</code> as the entrypoint</li>
+<li>The <code>install_cuda_toolkit</code> and <code>cleanup</code> shell helpers</li>
+<li>code-server, Jupyter, Marimo, and Verdaccio services</li>
+</ul>
+<p><code>NOTEBOOK_VERSION</code> remains pinned. A newer base must pass an image build and
+runtime health check before becoming the default.</p>
+<h2 id="inference-build-contract"><a class="header" href="#inference-build-contract">Inference build contract</a></h2>
+<p>llama.cpp is compiled from source with the CUDA backend so the image carries its
+own GPU-capable <code>llama-server</code>. That build has two obligations beyond producing
+the executables. The binaries are dynamically linked against <code>libllama</code>,
+<code>libggml</code>, and <code>libggml-cuda</code>, so the shared objects are installed to
+<code>/usr/local/lib</code> and that directory leads <code>LD_LIBRARY_PATH</code>. And because
+<code>GGML_BACKEND_DL</code> is on, backends are discovered in the directory holding the
+executable, so the backend objects are also installed to <code>/usr/local/bin</code>;
+without them the server starts and then fails the first model load with <code>no backends are loaded</code>. <code>scripts/build_llama_cpp_from_source.sh</code> verifies both at
+build time, because a build that misses either still produces an image that
+starts cleanly and only fails when <code>llama-swap</code> tries to serve a model. Router
+liveness, for example <code>llama-swap</code>’s own <code>/health</code> response, is not evidence
+that inference works; only a loaded model is.</p>
+<p>The Mac image builds a CPU <code>llama-server</code> as a fallback and omits CUDA installation.
+The host MLX process is managed by INDIGO’s opt-in Mac command; the container does not install MLX or attempt to access the Mac GPU directly.</p>
+<h2 id="networking-and-trust-boundary"><a class="header" href="#networking-and-trust-boundary">Networking and trust boundary</a></h2>
+<p>Published services bind to host loopback by default. Changing
+<code>INDIGO_PUBLISH_HOST</code> widens the trust boundary for reachable ports. OpenViking
+stays on container loopback until a separate authenticated override changes its
+listener. MCP
+servers and Pinokio scripts can perform powerful actions, so LAN or internet
+exposure requires authentication, TLS, and per-service authorization outside
+this development-oriented Compose stack.</p>
+<p>Pinokio’s proxy hides dynamic ports for HTTP/WebSocket apps; it does not turn
+arbitrary TCP/UDP apps into HTTP. Indigo does not publish a general-purpose
+dynamic port range, so exceptional non-HTTP services require an explicit port
+mapping in the main Compose configuration.</p>
+<p>Direct-image documentation follows the same loopback-only rule. The standalone
+example publishes inference and the base notebook ports. Optional Indigo
+services stay off unless the user opts in to both the service and its host port.</p>
+<h2 id="instance-boundaries"><a class="header" href="#instance-boundaries">Instance boundaries</a></h2>
+<div style="margin:0 auto;max-width:673px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="673" height="187" viewbox="0 0 842.4 234.72">
+<path d="M13.68,153.36L127.44,153.36A11.52 11.52 0 0 0 138.96 141.84L138.96,92.88A11.52 11.52 0 0 0 127.44 81.36L13.68,81.36A11.52 11.52 0 0 0 2.16 92.88L2.16,141.84A11.52 11.52 0 0 0 13.68 153.36Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="70.56" y="117.36" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Base .env</text>
+<polygon points="199.44,117.36 182.16,123.84 182.16,110.88" style="fill:rgb(91,75,196)" />
+<path d="M138.96,117.36L190.8,117.36" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M210.96,153.36L353.52,153.36A11.52 11.52 0 0 0 365.04 141.84L365.04,92.88A11.52 11.52 0 0 0 353.52 81.36L210.96,81.36A11.52 11.52 0 0 0 199.44 92.88L199.44,141.84A11.52 11.52 0 0 0 210.96 153.36Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="282.24" y="117.36" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">scripts/new.sh</text>
+<path d="M470.16,74.16L583.92,74.16A11.52 11.52 0 0 0 595.44 62.64L595.44,13.68A11.52 11.52 0 0 0 583.92 2.16L470.16,2.16A11.52 11.52 0 0 0 458.64 13.68L458.64,62.64A11.52 11.52 0 0 0 470.16 74.16Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="527.04" y="38.16" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">.env.one</text>
+<path d="M470.16,232.56L583.92,232.56A11.52 11.52 0 0 0 595.44 221.04L595.44,172.08A11.52 11.52 0 0 0 583.92 160.56L470.16,160.56A11.52 11.52 0 0 0 458.64 172.08L458.64,221.04A11.52 11.52 0 0 0 470.16 232.56Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="527.04" y="196.56" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">.env.two</text>
+<polygon points="458.64,38.16 441.36,44.64 441.36,31.68" style="fill:rgb(91,75,196)" />
+<path d="M365.04,117.36L408.24,117.36L408.24,38.16L450,38.16" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<polygon points="458.64,196.56 441.36,203.04 441.36,190.08" style="fill:rgb(91,75,196)" />
+<path d="M365.04,117.36L408.24,117.36L408.24,196.56L450,196.56" style="fill:none;stroke-width:3.24;stroke-linejoin:round;stroke:rgb(91,75,196);" />
+<path d="M700.56,74.16L828.72,74.16A11.52 11.52 0 0 0 840.24 62.64L840.24,13.68A11.52 11.52 0 0 0 828.72 2.16L700.56,2.16A11.52 11.52 0 0 0 689.04 13.68L689.04,62.64A11.52 11.52 0 0 0 700.56 74.16Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="764.64" y="38.16" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Ports + state</text>
+<path d="M700.56,232.56L828.72,232.56A11.52 11.52 0 0 0 840.24 221.04L840.24,172.08A11.52 11.52 0 0 0 828.72 160.56L700.56,160.56A11.52 11.52 0 0 0 689.04 172.08L689.04,221.04A11.52 11.52 0 0 0 700.56 232.56Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="764.64" y="196.56" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Ports + state</text>
+<polygon points="689.04,38.16 671.76,44.64 671.76,31.68" style="fill:rgb(91,75,196)" />
+<path d="M595.44,38.16L680.4,38.16" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<polygon points="689.04,196.56 671.76,203.04 671.76,190.08" style="fill:rgb(91,75,196)" />
+<path d="M595.44,196.56L680.4,196.56" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+</svg>
+</div>
+
+<p><code>.env</code> is the single source of truth for the image tag, host publishing, and
+instance identity. <code>compose.yaml</code> interpolates those values with <code>${VAR:?}</code>
+and the Makefile defines no fallbacks, so a missing value fails at the Compose
+and Make boundaries instead of producing an empty image reference or port.
+<code>scripts/check.sh</code> owns the validation contract and runs in <code>make check</code>.
+Optional behavior knobs are the exception: they keep the defaults baked into
+<code>compose.yaml</code> and the image.</p>
+<p><code>scripts/new.sh</code> derives an instance file from <code>.env</code> by adding an
+offset to each published port and assigning its own Compose project name,
+container hostname, Pinokio domain, and host bind-mount paths under
+<code>.indigo/&lt;name&gt;/</code>. Compose names the remaining volumes after the project
+and the image is shared, so instances separate host ports and persistent state
+without duplicating the container contract.</p>
+<h2 id="log-surface-contract"><a class="header" href="#log-surface-contract">Log surface contract</a></h2>
+<p>Long-running services log their startup state once and stay silent until that
+state changes. Repeated polling is not part of the observable log surface. s6
+restarts a longrun that exits, so a service that exits on a handled condition
+turns into an unbounded log loop; the contract therefore requires services to
+block rather than exit while they are waiting, and to bound their own retries
+when the dependency they wait on is broken. OpenViking is the case in point: it
+waits for <code>ov.conf</code> in-process, passes only flags the installed CLI accepts,
+binds loopback so <code>dev</code> auth mode is usable, and retries a rejected
+configuration on an interval instead of letting s6 restart it several times a
+second. Default agent config must also be readable by <code>nonroot</code>, since
+<code>/etc/indigo/defaults</code> is seeded by a root-owned one-shot at boot.</p>
+<h2 id="ownership-boundaries"><a class="header" href="#ownership-boundaries">Ownership boundaries</a></h2>
+<p>Indigo owns container packaging, CUDA integration, inference supervision,
+service topology, persistent paths, container agent defaults, canonical host
+MCP templates, and health contracts. <a href="https://acorn.ornl.gov">ACORN</a> owns model
+acquisition and generated OpenCode/model-router entries. The
+<a href="https://github.com/jhwohlgemuth/my-shell-setup"><code>my-shell-setup</code></a> repository owns
+host tool installation and base dotfile distribution. Agent frameworks and
+coding agents consume these services.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="maintainer-notes"><a class="header" href="#maintainer-notes">Maintainer notes</a></h1>
+<p>The <a href="#release-input-updates">release input update guide</a> records the pinned CI
+and image inputs and the evidence expected when they change.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="release-input-updates"><a class="header" href="#release-input-updates">Release input updates</a></h1>
+<div style="margin:0 auto;max-width:741px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="741" height="60" viewbox="0 0 976.32 79.2">
+<path d="M13.68,77.04L134.64,77.04A11.52 11.52 0 0 0 146.16 65.52L146.16,13.68A11.52 11.52 0 0 0 134.64 2.16L13.68,2.16A11.52 11.52 0 0 0 2.16 13.68L2.16,65.52A11.52 11.52 0 0 0 13.68 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="74.16" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Reviewed</text>
+<text x="74.16" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">release</text>
+<polygon points="196.56,39.6 179.28,46.08 179.28,33.12" style="fill:rgb(91,75,196)" />
+<path d="M146.16,39.6L187.92,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M208.08,77.04L336.24,77.04A11.52 11.52 0 0 0 347.76 65.52L347.76,13.68A11.52 11.52 0 0 0 336.24 2.16L208.08,2.16A11.52 11.52 0 0 0 196.56 13.68L196.56,65.52A11.52 11.52 0 0 0 208.08 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="272.16" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Resolve tag +</text>
+<text x="272.16" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">digest</text>
+<polygon points="398.16,39.6 380.88,46.08 380.88,33.12" style="fill:rgb(91,75,196)" />
+<path d="M347.76,39.6L389.52,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M409.68,77.04L545.04,77.04A11.52 11.52 0 0 0 556.56 65.52L556.56,13.68A11.52 11.52 0 0 0 545.04 2.16L409.68,2.16A11.52 11.52 0 0 0 398.16 13.68L398.16,65.52A11.52 11.52 0 0 0 409.68 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="477.36" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Update version</text>
+<text x="477.36" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">+ digest</text>
+<polygon points="606.96,39.6 589.68,46.08 589.68,33.12" style="fill:rgb(91,75,196)" />
+<path d="M556.56,39.6L598.32,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M618.48,77.04L746.64,77.04A11.52 11.52 0 0 0 758.16 65.52L758.16,13.68A11.52 11.52 0 0 0 746.64 2.16L618.48,2.16A11.52 11.52 0 0 0 606.96 13.68L606.96,65.52A11.52 11.52 0 0 0 618.48 77.04Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="682.56" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Checks +</text>
+<text x="682.56" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">image smoke</text>
+<polygon points="808.56,39.6 791.28,46.08 791.28,33.12" style="fill:rgb(91,75,196)" />
+<path d="M758.16,39.6L799.92,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M820.08,77.04L962.64,77.04A11.52 11.52 0 0 0 974.16 65.52L974.16,13.68A11.52 11.52 0 0 0 962.64 2.16L820.08,2.16A11.52 11.52 0 0 0 808.56 13.68L808.56,65.52A11.52 11.52 0 0 0 820.08 77.04Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="891.36" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Record platform</text>
+<text x="891.36" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">evidence</text>
+</svg>
+</div>
+
+<p>The Container workflow uses <code>actions/checkout</code> v4.4.0 at commit
+<code>11d5960a326750d5838078e36cf38b85af677262</code>. The tag was resolved with
+<code>git ls-remote https://github.com/actions/checkout.git refs/tags/v4.4.0</code>.</p>
+<p>The Linux CI formatter is shfmt v3.11.0. Its <code>linux_amd64</code> release asset has
+SHA-256 <code>1904ec6bac715c1d05cd7f6612eec8f67a625c3749cb327e5bfb4127d09035ff</code>.
+The workflow checks the digest before installing the binary.
+The <a href="https://github.com/jhwohlgemuth/INDIGO/actions/runs/40573556693">2026-10-27 Container run</a>
+passed the shfmt installation, shell checks, and lint steps before the hosted
+runner lost communication during image build.</p>
+<p>Linux CI runs Hadolint v2.15.1 from the <code>linux/amd64</code> container image at
+<code>ghcr.io/hadolint/hadolint:v2.15.1-debian@sha256:aacf4eda44e40057051f5c5b02546e3ada7e8b84d4bbf9312c89524a7e9a0b51</code>.
+Resolve its architecture-specific digest from the upstream package page when
+updating the version.</p>
+<p>To update these inputs, select a reviewed upstream release, resolve the action
+tag to a full commit or download the formatter asset from the release URL,
+record its SHA-256, update the workflow, and run <code>make check</code> and <code>make lint</code>.
+For the formatter, verify that changing one byte makes the digest check fail.
+Review the Linux and Windows workflow results before merging the update.</p>
+<p>INDIGO uses <code>ghcr.io/jhwohlgemuth/notebook:1.0.5</code> as its direct base. On
+2026-10-27, its published multi-platform index resolved to
+<code>sha256:c3256bd1d46ffd71f6c7b95cc0da7cca1c2ddc417070f3a7622bd557838be7dd</code>.
+The index contains Linux amd64 and arm64 manifests. <code>NOTEBOOK_VERSION</code> and
+<code>NOTEBOOK_DIGEST</code> in <code>.env</code> select this pair for Compose and Make builds; the
+Dockerfile repeats it as the default for direct builds. Update both values
+together after inspecting the published manifest and testing the resulting
+INDIGO image on the intended architectures. Gold remains a separate image and
+Terminal is inherited through Notebook, so INDIGO does not pin them directly.</p>
+<p>The inherited Notebook code-server bundle is replaced during the INDIGO build
+with <code>ghcr.io/coder/code-server:4.143.1</code> at multi-platform index digest
+<code>sha256:377b66bec5645510ed52549bb00e648c273edc604d230a3f90fd2b2433afcb97</code>.
+The reviewed index resolves Linux amd64 to
+<code>sha256:bc1a44f83c207dd9607cad8f5a13843918131361e899b4ebae9b786f5adbb76f</code>
+and Linux arm64 to
+<code>sha256:01ea4293f12df785c7e6d760c82ed80a594f093ec01b38ec707e22e64b691b83</code>.
+The complete <code>/usr/lib/code-server</code> tree is copied so its bundled Node binary
+and native modules resolve for the target architecture together. When updating
+this input, inspect the index for both Linux amd64 and arm64 manifests, update
+<code>CODE_SERVER_VERSION</code> and <code>CODE_SERVER_DIGEST</code> together, run
+<code>tests/build-inputs.sh</code>, and verify <code>code-server --version</code>, ELF machine IDs,
+and <code>scripts/runtime-smoke.sh</code> on ARM64.</p>
+<p>The image expects Homebrew <code>hf</code> 2.4.0 and <code>llama-swap</code> 269. These versions
+were reviewed on 2026-11-02 from Homebrew/core commit
+<code>89ef485902edf3b041b7e25a067ea7a6cae2c9fd</code> and the
+<code>mostlygeek/homebrew-llama-swap</code> tap commit
+<code>4de25c961cd19f588124fa3394723de8730e021c</code>. The build installs the current
+formulae, reads their installed versions with <code>brew list --versions</code>, and
+fails if either differs from the <code>HF_VERSION</code> or <code>LLAMA_SWAP_VERSION</code> build
+argument. This detects formula drift; it does not pin Homebrew or its
+transitive dependencies.</p>
+<p>To update either tool, inspect the formula and upstream release, record the
+reviewed tap commit, update the corresponding Dockerfile argument, and build
+the image. Inspect both installed versions with
+<code>brew list --versions hf llama-swap</code>, run <code>make image-smoke</code>, and repeat the
+build once with a deliberately incorrect expected version to confirm the
+guard fails before accepting the update.</p>
+<p>On 2026-11-02, the final ARM64 CPU validation built image
+<code>sha256:00c0a0e2db7452adb765e2961e2a8227d8d288265ce552310ef3f1739ef3ea5e</code>;
+version inspection reported <code>hf 2.4.0</code> and <code>llama-swap 269</code>, and image smoke
+passed. Rebuilding with only <code>HF_VERSION=0.0.0</code> reused the llama.cpp compile
+layer and failed at the version guard with the installed <code>hf 2.4.0</code>. This
+confirms that expectation changes do not invalidate inference compilation.</p>
+<p>All direct OCI base references are tag-plus-digest pinned. The remaining Docker
+Hub inputs were resolved on 2026-11-01 with
+<code>docker buildx imagetools inspect</code> against the official-library names:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Build stage</th><th>Reviewed reference</th><th>Multi-platform index</th><th>Linux amd64 manifest</th><th>Linux arm64 manifest</th></tr>
+</thead>
+<tbody>
+<tr><td>Pinokio source and build</td><td><code>node:20</code></td><td><code>sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5</code></td><td><code>sha256:cacf10e99285cbbc891452e31249c1b5ec3ba225f40028fae946b75aeaf1b66a</code></td><td><code>sha256:f5b23dfa20dc91f65416e7d8dbee9f7a728a5677a53f711a1047f0eaac77d8f0</code></td></tr>
+<tr><td>Pinokio Caddy</td><td><code>caddy:2.9.1</code></td><td><code>sha256:748016f285ed8c43a9ce6e3aed6d92d3009d90ca41157950880f40beaf3ff62b</code></td><td><code>sha256:cf1bd22f2415bc99b785ece1df2c49d32985ac4ac42d84df335be17350593693</code></td><td><code>sha256:dc5640f3339bba2a36cb20392dd32d432bd88d14275cdf1f3637f3107caf7ecc</code></td></tr>
+<tr><td>MCP Node runtime</td><td><code>node:24-bookworm-slim</code></td><td><code>sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c</code></td><td><code>sha256:a43f7fc3e52e87d12a905f46eea0275def84ca8f2981a5b53fed44d7fb398ee0</code></td><td><code>sha256:e80dee4ed3709cf1f8004e34ecfb90df71b7eac8ba0d7d6222ba238a823d1eea</code></td></tr>
+<tr><td>Rust toolchain</td><td><code>rust:1.90-bookworm</code></td><td><code>sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f</code></td><td><code>sha256:3f6e6f8d8725a65a2db964bb828850f888d430c68784d661f753144e5d787207</code></td><td><code>sha256:4c632e493dfa97f0fe014c3910d1690c149bba85ed8678d47d3563ec6f258ead</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>When updating an OCI base, inspect the candidate tag’s index in the registry,
+confirm that it still contains the intended Linux amd64 and arm64 manifests,
+and review the upstream release and base-distribution change. Update the
+version and digest arguments together; never refresh a digest without recording
+which tag and platforms were reviewed. Run <code>make check</code>, <code>make lint</code>, a CPU
+image build, and <code>make image-smoke</code> on the resulting image. Exercise an ARM64
+build whenever the changed index or copied artifacts are architecture-sensitive.</p>
+<p>These pins make the selected OCI manifests immutable, not the whole build
+bit-for-bit reproducible. <code>apt-get</code> still resolves the current package indexes
+without a Debian snapshot or package-version lock. The OpenViking pip command
+pins only its top-level version, so its transitive requirements can change.
+Pinokio’s <code>npm ci</code> uses the source commit’s lockfile, but the global MCP npm
+installs pin only top-level versions and resolve transitive packages at build
+time. Homebrew bottles and formula resolution remain a separate guarded update
+phase. Review these moving inputs in every dependency update even when the OCI
+base digests are unchanged.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

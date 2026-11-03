@@ -1,0 +1,413 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Getting started - INDIGO documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-2459343d.css">
+        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../indigo-docs-e023c2c6.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-d5c4e435.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-a6866640.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">INDIGO documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="getting-started-first-verified-response"><a class="header" href="#getting-started-first-verified-response">Getting started: first verified response</a></h1>
+<p>This guide takes a new checkout from no model to one verified response. It uses
+the full Compose deployment because its model and router paths are visible under
+<code>.indigo/</code> on the host.</p>
+<div style="margin:0 auto;max-width:714px">
+<svg xmlns="http://www.w3.org/2000/svg" style="font-size:initial;" width="714" height="56" viewbox="0 0 993.6 79.2">
+<circle cx="12.24" cy="39.6" r="10.08" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+<polygon points="65.52,39.6 48.24,46.08 48.24,33.12" style="fill:rgb(91,75,196)" />
+<path d="M22.32,39.6L56.88,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M77.04,77.04L172.08,77.04A11.52 11.52 0 0 0 183.6 65.52L183.6,13.68A11.52 11.52 0 0 0 172.08 2.16L77.04,2.16A11.52 11.52 0 0 0 65.52 13.68L65.52,65.52A11.52 11.52 0 0 0 77.04 77.04Z" style="fill:rgb(243,240,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="124.56" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Acquire</text>
+<text x="124.56" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">GGUF</text>
+<polygon points="226.8,39.6 209.52,46.08 209.52,33.12" style="fill:rgb(91,75,196)" />
+<path d="M183.6,39.6L218.16,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M238.32,77.04L347.76,77.04A11.52 11.52 0 0 0 359.28 65.52L359.28,13.68A11.52 11.52 0 0 0 347.76 2.16L238.32,2.16A11.52 11.52 0 0 0 226.8 13.68L226.8,65.52A11.52 11.52 0 0 0 238.32 77.04Z" style="fill:rgb(237,233,254);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="293.04" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Configure</text>
+<text x="293.04" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">.env</text>
+<polygon points="402.48,39.6 385.2,46.08 385.2,33.12" style="fill:rgb(91,75,196)" />
+<path d="M359.28,39.6L393.84,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M414,77.04L523.44,77.04A11.52 11.52 0 0 0 534.96 65.52L534.96,13.68A11.52 11.52 0 0 0 523.44 2.16L414,2.16A11.52 11.52 0 0 0 402.48 13.68L402.48,65.52A11.52 11.52 0 0 0 414 77.04Z" style="fill:rgb(224,231,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="468.72" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Start</text>
+<text x="468.72" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">INDIGO</text>
+<polygon points="578.16,39.6 560.88,46.08 560.88,33.12" style="fill:rgb(91,75,196)" />
+<path d="M534.96,39.6L569.52,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M589.68,77.04L732.24,77.04A11.52 11.52 0 0 0 743.76 65.52L743.76,13.68A11.52 11.52 0 0 0 732.24 2.16L589.68,2.16A11.52 11.52 0 0 0 578.16 13.68L578.16,65.52A11.52 11.52 0 0 0 589.68 77.04Z" style="fill:rgb(243,232,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="660.96" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Check three</text>
+<text x="660.96" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">readiness gates</text>
+<polygon points="786.96,39.6 769.68,46.08 769.68,33.12" style="fill:rgb(91,75,196)" />
+<path d="M743.76,39.6L778.32,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<path d="M798.48,77.04L907.92,77.04A11.52 11.52 0 0 0 919.44 65.52L919.44,13.68A11.52 11.52 0 0 0 907.92 2.16L798.48,2.16A11.52 11.52 0 0 0 786.96 13.68L786.96,65.52A11.52 11.52 0 0 0 798.48 77.04Z" style="fill:rgb(245,243,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<text x="853.2" y="29.52" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">Verify</text>
+<text x="853.2" y="49.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">OpenCode</text>
+<polygon points="962.64,39.6 945.36,46.08 945.36,33.12" style="fill:rgb(91,75,196)" />
+<path d="M919.44,39.6L954,39.6" style="fill:none;stroke-width:3.24;stroke:rgb(91,75,196);" />
+<circle cx="977.04" cy="39.6" r="14.4" style="fill:rgb(255,255,255);stroke-width:0;stroke:rgb(0,0,0);" />
+<circle cx="977.04" cy="39.6" r="7.2" style="fill:rgb(91,75,196);stroke-width:0;stroke:rgb(0,0,0);" />
+</svg>
+</div>
+
+<h2 id="1-prerequisites"><a class="header" href="#1-prerequisites">1. Prerequisites</a></h2>
+<p>Install:</p>
+<ul>
+<li>Docker with Compose v2;</li>
+<li>the NVIDIA container toolkit for the default GPU path, or plan to use
+<code>make up-cpu</code> without GPU acceleration;</li>
+<li><a href="https://acorn.ornl.gov/getting-started.html">ACORN</a> for GGUF model discovery
+and download.</li>
+</ul>
+<p>Clone the repository and enter it:</p>
+<pre><code class="language-shell">git clone https://github.com/jhwohlgemuth/indigo.git
+cd indigo
+</code></pre>
+<p>The current CPU override removes Docker’s GPU reservation but does not remove
+CUDA from the image. See <a href="platform-support.html">platform support</a> before choosing
+a production host.</p>
+<h2 id="2-acquire-one-gguf-model"><a class="header" href="#2-acquire-one-gguf-model">2. Acquire one GGUF model</a></h2>
+<p>INDIGO deliberately does not download a GGUF model during startup. ACORN owns
+model acquisition; INDIGO serves the file you select.</p>
+<p>For a small onboarding fixture, download a Qwen GGUF into the directory mounted
+by Compose:</p>
+<pre><code class="language-shell">acorn download model Qwen/Qwen2.5-0.5B-Instruct-GGUF \
+  --quantization Q4_K_M \
+  --local-dir "$PWD/.indigo/models"
+find .indigo/models -type f -name '*.gguf'
+</code></pre>
+<p>ACORN prints the selected file and its destination. Record the path relative to
+<code>.indigo/models</code>; the exact filename can vary with the selected repository and
+quantization. A manually acquired compatible GGUF file can be used instead.</p>
+<p>Importing model metadata with <code>acorn import model</code> does not download weights.
+Use <code>acorn download model</code> when the GGUF file is not already present.</p>
+<h2 id="3-point-indigo-at-the-file"><a class="header" href="#3-point-indigo-at-the-file">3. Point INDIGO at the file</a></h2>
+<p>Choose a simple router alias and set the model path inside the container. Edit
+the optional overrides at the bottom of <code>.env</code>:</p>
+<pre><code class="language-dotenv">INDIGO_DEFAULT_MODEL=qwen2.5-0.5b-instruct
+INDIGO_DEFAULT_MODEL_PATH=/home/nonroot/.models/&lt;relative-path-from-step-2&gt;.gguf
+</code></pre>
+<p>For example, if <code>find</code> reports
+<code>.indigo/models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf</code>, use:</p>
+<pre><code class="language-dotenv">INDIGO_DEFAULT_MODEL_PATH=/home/nonroot/.models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+</code></pre>
+<p>The alias accepts letters, numbers, dots, underscores, and hyphens. The path
+must be below <code>/home/nonroot/.models</code>, which maps to <code>.indigo/models</code> in the
+default Compose deployment.</p>
+<p>Validate the environment and rendered Compose configuration before startup:</p>
+<pre><code class="language-shell">make check-env
+docker compose config --quiet
+</code></pre>
+<h2 id="4-start-indigo"><a class="header" href="#4-start-indigo">4. Start INDIGO</a></h2>
+<p>With NVIDIA container support:</p>
+<pre><code class="language-shell">make up
+</code></pre>
+<p>Without NVIDIA container support:</p>
+<pre><code class="language-shell">make up-cpu
+</code></pre>
+<p>Follow initialization when needed:</p>
+<pre><code class="language-shell">make logs
+</code></pre>
+<p>Use <code>Ctrl-C</code> to stop following logs; it does not stop the stack.</p>
+<h2 id="5-check-the-three-readiness-gates"><a class="header" href="#5-check-the-three-readiness-gates">5. Check the three readiness gates</a></h2>
+<h3 id="container-started"><a class="header" href="#container-started">Container started</a></h3>
+<pre><code class="language-shell">make ps
+</code></pre>
+<p>Running or healthy status proves that the container and required supervised
+services started. It does not load the selected model.</p>
+<h3 id="router-live"><a class="header" href="#router-live">Router live</a></h3>
+<pre><code class="language-shell">curl --fail --silent --show-error \
+  http://127.0.0.1:10732/v1/models
+</code></pre>
+<p>Confirm that the response includes <code>qwen2.5-0.5b-instruct</code>. This proves that the
+router is reachable and advertises the alias; it still does not prove that the
+weights load.</p>
+<h3 id="model-usable"><a class="header" href="#model-usable">Model usable</a></h3>
+<p>Trigger the lazy model load and request a real response:</p>
+<pre><code class="language-shell">curl --fail --silent --show-error --max-time 600 \
+  http://127.0.0.1:10732/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen2.5-0.5b-instruct",
+    "messages": [{"role": "user", "content": "Reply with exactly INDIGO_READY"}],
+    "stream": false,
+    "temperature": 0
+  }'
+</code></pre>
+<p>The JSON response must contain an assistant message. The first request can take
+longer while <code>llama.cpp</code> loads the model; subsequent requests should avoid that
+startup cost until the configured idle timeout unloads it.</p>
+<h2 id="6-verify-opencode"><a class="header" href="#6-verify-opencode">6. Verify OpenCode</a></h2>
+<p>Full Compose enables its optional services and seeds OpenCode with the selected
+router alias on first start. Exercise that default without a model override:</p>
+<pre><code class="language-shell">docker compose exec -T indigo \
+  opencode run --format json "Reply with exactly OPENCODE_INDIGO_READY"
+</code></pre>
+<p>Look for <code>OPENCODE_INDIGO_READY</code> in a text event. OpenCode configuration is
+persistent and user-owned after seeding; restart does not replace it.</p>
+<p>The first-run MCP entries follow the services selected at that time:</p>
+<ul>
+<li>full Compose enables Filesystem MCP, Rust Analyzer MCP, and OpenViking;</li>
+<li><code>compose.minimal.yaml</code> and the lean direct-image command disable them;</li>
+<li>changing modes later does not rewrite an existing OpenCode file.</li>
+</ul>
+<p>OpenViking can remain in a waiting state until it has a valid <code>ov.conf</code>. That
+state does not block the model response above.</p>
+<h2 id="7-stop-the-stack"><a class="header" href="#7-stop-the-stack">7. Stop the stack</a></h2>
+<pre><code class="language-shell">make down
+</code></pre>
+<p>This removes the Compose container and network but preserves named volumes and
+the host-visible <code>.indigo/</code> directories. See <a href="troubleshooting.html">troubleshooting</a>
+before deleting state or changing an existing first-run configuration.</p>
+<h2 id="other-supported-entry-points"><a class="header" href="#other-supported-entry-points">Other supported entry points</a></h2>
+<h3 id="minimal-compose"><a class="header" href="#minimal-compose">Minimal Compose</a></h3>
+<p>Use the same model steps, then start only inference and Notebook base services:</p>
+<pre><code class="language-shell">docker compose -f compose.yaml -f compose.minimal.yaml up --detach
+</code></pre>
+<p>The minimal preset uses one inference slot, an 8,192-token context, a 512-token
+logical batch, and a 256-token physical batch. Its first-run OpenCode MCP
+entries are disabled.</p>
+<h3 id="apple-silicon-with-mlx"><a class="header" href="#apple-silicon-with-mlx">Apple Silicon with MLX</a></h3>
+<p>MLX requires Apple Silicon, macOS 14 or newer, Docker Desktop, and native Python
+3.11 or newer. A GGUF file is not an MLX model. Use the qualified tool-capable
+checkpoint for the recorded acceptance path:</p>
+<pre><code class="language-shell">export MLX_MODEL_REPO=mlx-community/Qwen3-4B-Instruct-2507-4bit
+export MLX_MODEL_DIR="$PWD/.indigo/models/Qwen3-4B-Instruct-2507-4bit"
+export MLX_MODEL="$MLX_MODEL_DIR"
+make mlx-model
+make up-mlx
+python3 scripts/mlx-acceptance.py
+</code></pre>
+<p>The native server listens on port 10733 and the routed INDIGO API remains on
+10732. Stop both layers with <code>make down-mlx</code>. The native server binds to all Mac
+interfaces so Docker Desktop can reach it; use a trusted network or host
+firewall.</p>
+<h3 id="multiple-instances"><a class="header" href="#multiple-instances">Multiple instances</a></h3>
+<pre><code class="language-shell">scripts/new.sh two
+make up ENV_FILE=.env.two
+</code></pre>
+<p>The generated file has separate ports and state. Busy host ports produce
+warnings when <code>lsof</code> is available; generation continues so you can review the
+file or choose a different offset before startup.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../docs/interfaces.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../docs/operations.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../docs/interfaces.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../docs/operations.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-c2a407aa.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
