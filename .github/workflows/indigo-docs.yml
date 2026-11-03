@@ -1,0 +1,57 @@
+name: Publish INDIGO documentation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '17 * * * *'
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out existing website
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: gh-pages
+          path: site
+      - name: Check out INDIGO
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jhwohlgemuth/INDIGO
+          ref: main
+          path: source
+      - name: Install mdBook and Pikchr
+        run: cargo install --locked mdbook@0.5.2 mdbook-pikchr@0.2.0
+      - name: Build documentation
+        run: make -C source book
+      - name: Assemble site
+        run: |
+          mkdir public
+          rsync -a --exclude .git site/ public/
+          rsync -a --delete source/docs/book/ public/indigo/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
