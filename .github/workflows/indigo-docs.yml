@@ -28,8 +28,12 @@ jobs:
           repository: jhwohlgemuth/INDIGO
           ref: main
           path: source
-      - name: Install mdBook and Pikchr
-        run: cargo install --locked mdbook@0.5.2 mdbook-pikchr@0.2.0
+      - name: Install mdBook preprocessors
+        run: >-
+          cargo install --locked
+          mdbook@0.5.2
+          mdbook-mermaid@0.17.0
+          mdbook-pikchr@0.2.0
       - name: Build documentation
         run: make -C source book
       - name: Assemble site
